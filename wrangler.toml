@@ -1,0 +1,8 @@
+name = "ursa-mabati-crm-fresh"
+main = "worker.js"
+compatibility_date = "2026-12-19"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ursa-mabati-crm-fresh"
+database_id = "e55a9149-e258-4781-a363-a470917cd240"

@@ -1,0 +1,3472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>URSA MABATI ELDORET — Field Sales CRM</title>
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & BASE RESET (Zero External Dependencies)
+    ===================================================================== */
+    :root {
+      --navy: #0f2a4a;
+      --navy-dark: #091b30;
+      --navy-light: #1b3f6b;
+      --red: #c81e1e;
+      --red-dark: #9b1c1c;
+      --bg: #f3f5f8;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --green: #059669;
+      --green-bg: #ecfdf5;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --sky: #0284c7;
+      --sky-bg: #f0f9ff;
+      --rose-bg: #fef2f2;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.16);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100vw;
+      overflow-x: hidden;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-tap-highlight-color: rgba(200, 30, 30, 0.12);
+    }
+
+    body {
+      padding-bottom: 84px;
+    }
+
+    @media (min-width: 900px) {
+      body {
+        padding-bottom: 32px;
+      }
+    }
+
+    h1, h2, h3, h4, p {
+      margin: 0;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 12px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 20px;
+      }
+    }
+
+    /* =====================================================================
+       HEADER & DESKTOP NAVIGATION
+    ===================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--navy);
+      color: #ffffff;
+      border-bottom: 4px solid var(--red);
+      box-shadow: 0 2px 8px rgba(9, 27, 48, 0.25);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: #cbd5e1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (min-width: 640px) {
+      .brand-title { font-size: 18px; }
+      .brand-sub { font-size: 12px; }
+    }
+
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.2);
+      color: #a7f3d0;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .status-pill.offline {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fde68a;
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d399;
+      display: inline-block;
+    }
+
+    .status-pill.offline .status-dot {
+      background: #fbbf24;
+    }
+
+    .header-email {
+      display: none;
+      color: #e2e8f0;
+      font-weight: 600;
+      padding: 0 4px;
+    }
+
+    @media (min-width: 768px) {
+      .header-email { display: inline-block; }
+    }
+
+    .header-date {
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: var(--navy-dark);
+      color: #fff;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .btn-signout {
+      min-height: 34px;
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: var(--navy-dark);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-signout:hover {
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    /* Desktop Top Nav */
+    .desktop-nav {
+      display: none;
+      background: var(--navy-dark);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    @media (min-width: 900px) {
+      .desktop-nav { display: block; }
+    }
+
+    .desktop-nav-inner {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .desktop-nav-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 12px;
+      background: transparent;
+      color: #cbd5e1;
+      border: none;
+      border-bottom: 3px solid transparent;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-tab:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-tab.active {
+      color: #ffffff;
+      background: var(--navy-light);
+      border-bottom-color: var(--red);
+    }
+
+    /* Mobile Fixed Bottom Nav */
+    .mobile-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: var(--navy);
+      border-top: 2px solid var(--red);
+      box-shadow: 0 -2px 12px rgba(9, 27, 48, 0.25);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      height: 64px;
+    }
+
+    @media (min-width: 900px) {
+      .mobile-nav { display: none; }
+    }
+
+    .mobile-nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      background: transparent;
+      border: none;
+      border-top: 2px solid transparent;
+      color: #cbd5e1;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+
+    .mobile-nav-btn.active {
+      color: #ffffff;
+      background: var(--navy-light);
+      border-top-color: var(--red);
+    }
+
+    /* =====================================================================
+       LAYOUT, CARDS & GRIDS
+    ===================================================================== */
+    main {
+      padding-top: 16px;
+    }
+
+    .view-section {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .section-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 960px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    /* KPI Cards */
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      text-align: left;
+      width: 100%;
+    }
+
+    button.kpi-card {
+      cursor: pointer;
+      transition: border-color 0.15s, transform 0.1s;
+    }
+
+    button.kpi-card:hover {
+      border-color: var(--navy-light);
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    .kpi-navy {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    .kpi-navy .kpi-label, .kpi-navy .kpi-sub { color: #cbd5e1; }
+    .kpi-navy .kpi-value { color: #ffffff; }
+
+    /* =====================================================================
+       FORMS & BUTTONS
+    ===================================================================== */
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(15, 42, 74, 0.12);
+    }
+
+    .textarea {
+      min-height: 68px;
+      resize: vertical;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 42px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s, background 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn-sm {
+      min-height: 34px;
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--red-dark); }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #ffffff;
+    }
+    .btn-navy:hover { background: var(--navy-light); }
+
+    .btn-green {
+      background: var(--green);
+      color: #ffffff;
+    }
+    .btn-green:hover { background: #047857; }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--navy);
+      border-color: var(--border-strong);
+    }
+    .btn-outline:hover { background: #f8fafc; }
+
+    .btn-soft {
+      background: #f1f5f9;
+      color: #334155;
+      border-color: var(--border);
+    }
+    .btn-soft:hover { background: #e2e8f0; }
+
+    .btn-danger-soft {
+      background: var(--rose-bg);
+      color: var(--red);
+      border-color: #fecaca;
+    }
+    .btn-danger-soft:hover { background: #fee2e2; }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .filter-bar {
+        flex-direction: row;
+        align-items: center;
+      }
+      .filter-bar .search-wrap {
+        flex: 1;
+      }
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      min-height: 32px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+    .badge-navy { background: rgba(15, 42, 74, 0.1); color: var(--navy); }
+    .badge-green { background: #d1fae5; color: #065f46; }
+    .badge-amber { background: #fef3c7; color: #92400e; }
+    .badge-red { background: #fee2e2; color: #991b1b; }
+    .badge-sky { background: #e0f2fe; color: #075985; }
+
+    /* Entity Cards */
+    .entity-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .entity-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .entity-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+      word-break: break-word;
+    }
+
+    .entity-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .inline-edit-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .inline-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 32px;
+      padding: 4px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: #f8fafc;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .entity-details {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 12px;
+      color: #334155;
+    }
+
+    .entity-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #fff;
+    }
+
+    table.quote-table {
+      width: 100%;
+      min-width: 820px;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    table.quote-table th {
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 10px 8px;
+      text-align: left;
+    }
+
+    table.quote-table td {
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    table.quote-table .cell-input {
+      width: 100%;
+      min-height: 36px;
+      padding: 5px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      font-size: 13px;
+    }
+
+    .text-right { text-align: right !important; }
+    .text-center { text-align: center !important; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Bar charts (pure CSS) */
+    .bar-row {
+      margin-bottom: 10px;
+    }
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--navy);
+    }
+    .bar-fill.red { background: var(--red); }
+    .bar-fill.green { background: var(--green); }
+    .bar-fill.amber { background: var(--amber); }
+
+    /* =====================================================================
+       OVERLAYS, MODALS, DRAWER, TOAST & LOCK SCREEN
+    ===================================================================== */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(9, 27, 48, 0.72);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    @media (min-width: 640px) {
+      .overlay {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    .modal {
+      background: #ffffff;
+      width: 100%;
+      max-width: 520px;
+      border-radius: 20px 20px 0 0;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      border-top: 4px solid var(--red);
+    }
+
+    @media (min-width: 640px) {
+      .modal {
+        border-radius: 16px;
+      }
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .more-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .more-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .more-item.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    /* Lock screen */
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(9, 27, 48, 0.96);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .lock-card {
+      background: #ffffff;
+      border-radius: 20px;
+      border-top: 5px solid var(--red);
+      padding: 24px;
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      top: 76px;
+      right: 12px;
+      left: 12px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    @media (min-width: 640px) {
+      .toast-wrap {
+        left: auto;
+        width: 340px;
+      }
+    }
+
+    .toast {
+      pointer-events: auto;
+      background: var(--navy);
+      color: #ffffff;
+      border-left: 4px solid #34d399;
+      padding: 11px 14px;
+      border-radius: 10px;
+      box-shadow: var(--shadow-lg);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .toast.error {
+      background: var(--red);
+      border-left-color: #fecaca;
+    }
+
+    /* Error notice */
+    .notice-banner {
+      background: var(--amber-bg);
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .empty-state {
+      background: #ffffff;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Print header (hidden on screen, shown on print) */
+    .print-header {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .no-print,
+      .app-header,
+      .mobile-nav,
+      .overlay,
+      .toast-wrap,
+      .lock-screen,
+      .notice-banner,
+      #savedQuotationsCard,
+      #quoteSelectorRow,
+      #quoteActionsRow,
+      #btnAddQuoteRow,
+      .quote-col-rm {
+        display: none !important;
+      }
+      main > section:not(#view-quotations) {
+        display: none !important;
+      }
+      #view-quotations {
+        display: block !important;
+      }
+      #printableQuotationCard {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+      .print-header {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 3px solid var(--navy);
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+      }
+      table.quote-table {
+        min-width: 100% !important;
+        font-size: 11px !important;
+      }
+      table.quote-table th, table.quote-table td {
+        border: 1px solid #cbd5e1 !important;
+        padding: 6px !important;
+      }
+      input, select {
+        border: none !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        padding: 2px 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Shared Editable North Rift Locations Datalist -->
+  <datalist id="northRiftAreas"></datalist>
+
+  <!-- Toast Container -->
+  <div id="toastWrap" class="toast-wrap no-print"></div>
+
+  <!-- Lock Screen (Opened only when user clicks "Sign out") -->
+  <div id="lockScreen" class="lock-screen hidden no-print">
+    <div class="lock-card">
+      <div class="brand-icon" style="width:56px;height:56px;margin:0 auto;border-radius:14px;">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 11.5L12 4l9 7.5"></path>
+          <path d="M5 10.5V20h14v-9.5"></path>
+        </svg>
+      </div>
+      <div>
+        <h2 style="font-size:19px;font-weight:800;color:var(--navy);">URSA MABATI ELDORET</h2>
+        <p style="font-size:12px;color:var(--muted);margin-top:4px;">Strong roofs. Beautiful homes. Reliable service</p>
+      </div>
+      <div style="background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:10px;text-align:left;font-size:12px;">
+        <span style="color:var(--muted);font-weight:600;display:block;">Active field account</span>
+        <strong style="color:var(--navy);font-size:13px;">ursaeldoret@gmail.com</strong>
+      </div>
+      <button type="button" id="btnSignIn" class="btn btn-primary" style="width:100%;">Sign in</button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       HEADER & DESKTOP NAVIGATION
+  ===================================================================== -->
+  <header class="app-header no-print">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 11.5L12 4l9 7.5"></path>
+              <path d="M5 10.5V20h14v-9.5"></path>
+            </svg>
+          </div>
+          <div style="min-width:0;">
+            <div class="brand-title">URSA MABATI ELDORET</div>
+            <div class="brand-sub">Strong roofs. Beautiful homes. Reliable service</div>
+          </div>
+        </div>
+        <div class="header-meta">
+          <span id="onlineStatusPill" class="status-pill">
+            <span class="status-dot"></span>
+            <span id="onlineStatusText">Online · Offline storage is ready</span>
+          </span>
+          <span class="header-email">ursaeldoret@gmail.com</span>
+          <span id="headerDate" class="header-date">--/--/----</span>
+          <button type="button" id="btnSignOut" class="btn-signout">Sign out</button>
+        </div>
+      </div>
+    </div>
+    <nav class="desktop-nav" aria-label="Desktop Navigation">
+      <div id="desktopNavItems" class="container desktop-nav-inner"></div>
+    </nav>
+  </header>
+
+  <!-- =====================================================================
+       MAIN CONTENT WORKSPACE
+  ===================================================================== -->
+  <main class="container">
+    <!-- Optional Recovery Notice -->
+    <div id="errorNotice" class="notice-banner hidden no-print">
+      <span id="errorNoticeText">Notice: Local data needed recovery.</span>
+      <button type="button" id="btnRepairData" class="btn btn-sm btn-primary">Reset/Repair Local Data</button>
+    </div>
+
+    <!-- 1. DASHBOARD -->
+    <section id="view-dashboard" class="view-section">
+      <div class="grid-4">
+        <button type="button" class="kpi-card" data-nav="customers">
+          <div class="kpi-label">Active Leads</div>
+          <div id="kpiDashLeads" class="kpi-value">0</div>
+          <div class="kpi-sub">Customers &amp; prospects</div>
+        </button>
+        <button type="button" class="kpi-card" data-nav="quotations">
+          <div class="kpi-label">Quotes Sent</div>
+          <div id="kpiDashQuotes" class="kpi-value">0</div>
+          <div id="kpiDashQuoteVal" class="kpi-sub">KES 0 pipeline</div>
+        </button>
+        <button type="button" class="kpi-card" data-nav="planner">
+          <div class="kpi-label">Pending Follow-Ups</div>
+          <div id="kpiDashFollowUps" class="kpi-value">0</div>
+          <div class="kpi-sub">Due today or overdue</div>
+        </button>
+        <button type="button" class="kpi-card kpi-navy" data-nav="sales">
+          <div class="kpi-label">Open Orders / Lipa Pole Pole</div>
+          <div id="kpiDashOpenOrders" class="kpi-value">0</div>
+          <div id="kpiDashBalance" class="kpi-sub">KES 0 balance</div>
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="section-head" style="margin-bottom:10px;padding-bottom:8px;">
+          <h2 class="section-title" style="font-size:15px;">Quick Actions</h2>
+        </div>
+        <div class="grid-4">
+          <button type="button" class="btn btn-primary" data-nav="customers">＋ Customer</button>
+          <button type="button" class="btn btn-outline" data-nav="site-visits">＋ Site Visit</button>
+          <button type="button" class="btn btn-navy" data-nav="fundis">＋ Fundi</button>
+          <button type="button" class="btn btn-green" data-nav="quotations">＋ Quotation</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" style="font-size:16px;">Today's Priority Follow-Ups</h2>
+            <p class="section-sub">Combined from Customers &amp; Site Visits due today or overdue</p>
+          </div>
+          <button type="button" class="btn btn-sm btn-soft" data-nav="planner">Open Planner →</button>
+        </div>
+        <div id="dashPriorityList" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- 2. CUSTOMERS & PROSPECTS -->
+    <section id="view-customers" class="view-section hidden">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Customers &amp; Prospects</h2>
+            <p class="section-sub">Register leads, track follow-ups, and edit any North Rift location inline</p>
+          </div>
+          <button type="button" id="btnCancelCustEdit" class="btn btn-sm btn-soft hidden">Cancel edit</button>
+        </div>
+        <form id="customerForm">
+          <input type="hidden" id="custId" />
+          <div class="grid-3">
+            <div class="field">
+              <label for="custName">Customer name *</label>
+              <input type="text" id="custName" class="input" required placeholder="e.g. Kiprop Cheruiyot" />
+            </div>
+            <div class="field">
+              <label for="custPhone">Phone number *</label>
+              <input type="tel" id="custPhone" class="input" required placeholder="e.g. 0712345678" />
+            </div>
+            <div class="field">
+              <label for="custArea">Location / area</label>
+              <input type="text" id="custArea" class="input" list="northRiftAreas" placeholder="e.g. Eldoret Town, Kuinet" />
+            </div>
+            <div class="field">
+              <label for="custProduct">Product interested in</label>
+              <select id="custProduct" class="select">
+                <option value="Versatile">Versatile</option>
+                <option value="Box Profile 28G">Box Profile 28G</option>
+                <option value="Box Profile 30G">Box Profile 30G</option>
+                <option value="Corrugated">Corrugated</option>
+                <option value="Tile / Roman">Tile / Roman</option>
+                <option value="Ridges &amp; Gutters">Ridges &amp; Gutters</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="custInterest">Interest level</label>
+              <select id="custInterest" class="select">
+                <option value="New lead" selected>New lead</option>
+                <option value="Warm">Warm</option>
+                <option value="Hot">Hot</option>
+                <option value="Quoted">Quoted</option>
+                <option value="Converted">Converted</option>
+                <option value="Not interested">Not interested</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="custFollowUp">Next follow-up date</label>
+              <input type="date" id="custFollowUp" class="input" />
+            </div>
+          </div>
+          <div class="field" style="margin-top:10px;">
+            <label for="custNotes">Notes</label>
+            <textarea id="custNotes" class="textarea" placeholder="House type, roofing size, budget, preferred colour…"></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" id="btnSaveCust" class="btn btn-primary">Save record</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-wrap">
+          <input type="search" id="custSearch" class="input" placeholder="Search customer name, phone, area, product..." />
+        </div>
+        <select id="custAreaFilter" class="select" style="width:auto;min-width:170px;">
+          <option value="ALL">All Areas</option>
+        </select>
+      </div>
+      <div id="custInterestPills" class="pill-row"></div>
+      <div id="customersList" class="grid-3"></div>
+    </section>
+
+    <!-- 3. SITE VISITS (EXACT 13 FIELDS) -->
+    <section id="view-site-visits" class="view-section hidden">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Site Visits</h2>
+            <p class="section-sub">Log field site assessments, roof areas, budgets, and follow-up actions</p>
+          </div>
+          <button type="button" id="btnCancelSvEdit" class="btn btn-sm btn-soft hidden">Cancel edit</button>
+        </div>
+        <form id="siteVisitForm">
+          <input type="hidden" id="svId" />
+          <div class="grid-3">
+            <div class="field">
+              <label for="svCustomerName">Customer / site name *</label>
+              <input type="text" id="svCustomerName" class="input" required placeholder="e.g. Kiprop Residence" />
+            </div>
+            <div class="field">
+              <label for="svPhone">Contact number</label>
+              <input type="tel" id="svPhone" class="input" placeholder="e.g. 0712345678" />
+            </div>
+            <div class="field">
+              <label for="svLocation">Site location</label>
+              <input type="text" id="svLocation" class="input" list="northRiftAreas" placeholder="e.g. Kuinet, Eldoret" />
+            </div>
+            <div class="field">
+              <label for="svVisitDate">Visit date</label>
+              <input type="date" id="svVisitDate" class="input" />
+            </div>
+            <div class="field">
+              <label for="svProduct">Product interested in</label>
+              <select id="svProduct" class="select">
+                <option value="Versatile" selected>Versatile</option>
+                <option value="Box Profile 28G">Box Profile 28G</option>
+                <option value="Box Profile 30G">Box Profile 30G</option>
+                <option value="Corrugated">Corrugated</option>
+                <option value="Tile / Roman">Tile / Roman</option>
+                <option value="Ridges &amp; Gutters">Ridges &amp; Gutters</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="svStage">Construction stage</label>
+              <select id="svStage" class="select">
+                <option value="Planning" selected>Planning</option>
+                <option value="Foundation">Foundation</option>
+                <option value="Walling">Walling</option>
+                <option value="Ring Beam">Ring Beam</option>
+                <option value="Roofing Ready">Roofing Ready</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="svExpectedCompletion">Expected date of completion</label>
+              <input type="date" id="svExpectedCompletion" class="input" />
+            </div>
+            <div class="field">
+              <label for="svArea">Estimated roofing area (m²)</label>
+              <input type="number" id="svArea" class="input" min="0" step="0.1" placeholder="e.g. 180" />
+            </div>
+            <div class="field">
+              <label for="svBudget">Estimated roofing budget (KES)</label>
+              <input type="number" id="svBudget" class="input" min="0" step="100" placeholder="e.g. 150000" />
+            </div>
+            <div class="field">
+              <label for="svFollowUpDate">Next follow-up date</label>
+              <input type="date" id="svFollowUpDate" class="input" />
+            </div>
+            <div class="field">
+              <label for="svOutcome">Visit outcome</label>
+              <select id="svOutcome" class="select">
+                <option value="Interested" selected>Interested</option>
+                <option value="Quoted">Quoted</option>
+                <option value="Follow-up Needed">Follow-up Needed</option>
+                <option value="Not Interested">Not Interested</option>
+                <option value="Won / Ordered">Won / Ordered</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="svPurpose">Visit purpose</label>
+              <input type="text" id="svPurpose" class="input" placeholder="e.g. Roof measurement &amp; sample check" />
+            </div>
+          </div>
+          <div class="field" style="margin-top:10px;">
+            <label for="svNotes">Outcome notes / next action</label>
+            <textarea id="svNotes" class="textarea" placeholder="Next action or customer feedback…"></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" id="btnSaveSv" class="btn btn-primary">Save Site Visit</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-wrap">
+          <input type="search" id="svSearch" class="input" placeholder="Search site visits by name, location, product..." />
+        </div>
+        <select id="svOutcomeFilter" class="select" style="width:auto;min-width:170px;">
+          <option value="ALL">All Outcomes</option>
+          <option value="Interested">Interested</option>
+          <option value="Quoted">Quoted</option>
+          <option value="Follow-up Needed">Follow-up Needed</option>
+          <option value="Not Interested">Not Interested</option>
+          <option value="Won / Ordered">Won / Ordered</option>
+        </select>
+      </div>
+      <div id="siteVisitsList" class="grid-2"></div>
+    </section>
+
+    <!-- 4. FUNDI MANAGEMENT -->
+    <section id="view-fundis" class="view-section hidden">
+      <div class="section-head" style="border-bottom:none;margin-bottom:0;padding-bottom:0;">
+        <div>
+          <h2 class="section-title">Fundi Management</h2>
+          <p class="section-sub">Register North Rift fundis, track relationships, and manage cash referral rewards</p>
+        </div>
+        <button type="button" id="btnOpenFundiReward" class="btn btn-green">＋ Log Referral / Reward</button>
+      </div>
+
+      <div class="grid-4">
+        <div class="kpi-card">
+          <div id="kpiFundiCount" class="kpi-value">6</div>
+          <div class="kpi-sub">Registered fundis</div>
+        </div>
+        <div class="kpi-card">
+          <div id="kpiFundiRewardsCount" class="kpi-value" style="color:var(--sky);">0</div>
+          <div class="kpi-sub">Referrals / rewards logged</div>
+        </div>
+        <div class="kpi-card">
+          <div id="kpiFundiPending" class="kpi-value" style="color:var(--amber);">KES 0</div>
+          <div class="kpi-sub">Cash rewards pending</div>
+        </div>
+        <div class="kpi-card">
+          <div id="kpiFundiPaid" class="kpi-value" style="color:var(--green);">KES 0</div>
+          <div class="kpi-sub">Cash rewards paid</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <h3 id="fundiFormTitle" class="section-title" style="font-size:16px;">Register a fundi</h3>
+          <button type="button" id="btnCancelFundiEdit" class="btn btn-sm btn-soft hidden">Cancel edit</button>
+        </div>
+        <form id="fundiForm">
+          <input type="hidden" id="fundiId" />
+          <div class="grid-3">
+            <div class="field">
+              <label for="fundiName">Fundi name *</label>
+              <input type="text" id="fundiName" class="input" required placeholder="e.g. John Mwangi" />
+            </div>
+            <div class="field">
+              <label for="fundiPhone">Phone number *</label>
+              <input type="tel" id="fundiPhone" class="input" required placeholder="e.g. 0722881122" />
+            </div>
+            <div class="field">
+              <label for="fundiArea">Location / area</label>
+              <input type="text" id="fundiArea" class="input" list="northRiftAreas" placeholder="e.g. Eldoret, Turbo, Ziwa" />
+            </div>
+            <div class="field">
+              <label for="fundiSpec">Roofing specialisation</label>
+              <select id="fundiSpec" class="select">
+                <option value="Roofing installation" selected>Roofing installation</option>
+                <option value="Versatile &amp; Tile">Versatile &amp; Tile</option>
+                <option value="Box Profile">Box Profile</option>
+                <option value="Gutters &amp; Flashing">Gutters &amp; Flashing</option>
+                <option value="General Construction">General Construction</option>
+                <option value="Timber &amp; Trusses">Timber &amp; Trusses</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fundiRel">Fundi relationship</label>
+              <select id="fundiRel" class="select">
+                <option value="New" selected>New</option>
+                <option value="Contacted">Contacted</option>
+                <option value="Active Partner">Active Partner</option>
+                <option value="VIP Referrer">VIP Referrer</option>
+                <option value="Inactive">Inactive</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" style="margin-top:10px;">
+            <label for="fundiNotes">Notes</label>
+            <textarea id="fundiNotes" class="textarea" placeholder="Experience, referrals, preferred contact time…"></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" id="btnSaveFundi" class="btn btn-primary">Register fundi</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-wrap">
+          <input type="search" id="fundiSearch" class="input" placeholder="Search fundi name, phone, area, specialisation..." />
+        </div>
+        <select id="fundiRelFilter" class="select" style="width:auto;min-width:160px;">
+          <option value="ALL">All Relationships</option>
+          <option value="New">New</option>
+          <option value="Contacted">Contacted</option>
+          <option value="Active Partner">Active Partner</option>
+          <option value="VIP Referrer">VIP Referrer</option>
+          <option value="Inactive">Inactive</option>
+        </select>
+      </div>
+      <div id="fundisList" class="grid-3"></div>
+
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h3 class="section-title" style="font-size:16px;">Referrals &amp; Cash Rewards Log</h3>
+            <p class="section-sub">Toggle Mark Paid / Mark Pending to recalculate KPI cards immediately</p>
+          </div>
+          <div class="pill-row">
+            <button type="button" class="pill-btn active" data-fr-filter="ALL">All</button>
+            <button type="button" class="pill-btn" data-fr-filter="Pending">Pending</button>
+            <button type="button" class="pill-btn" data-fr-filter="Paid">Paid</button>
+          </div>
+        </div>
+        <div id="fundiRewardsList"></div>
+      </div>
+    </section>
+
+    <!-- 5. QUOTATIONS (QUOTATION GENERATOR) -->
+    <section id="view-quotations" class="view-section hidden">
+      <div id="printableQuotationCard" class="card">
+        <!-- Print-Only Official Header -->
+        <div class="print-header">
+          <div>
+            <div style="font-size:20px;font-weight:800;color:var(--navy);">URSA MABATI FACTORY ELDORET</div>
+            <div style="font-size:12px;font-weight:600;color:#334155;">Strong roofs. Beautiful homes. Reliable service</div>
+            <div style="font-size:11px;color:#475569;margin-top:2px;">Tel: 0726 129 840 | Komora Gardens along Lumumba Avenue behind Tulin, Eldoret</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:14px;font-weight:800;color:var(--red);text-transform:uppercase;">Customer Quotation</div>
+            <div style="font-size:11px;color:#475569;">Currency: KES</div>
+          </div>
+        </div>
+
+        <div class="section-head no-print">
+          <div>
+            <h2 class="section-title">Quotation Generator</h2>
+            <p class="section-sub">Prepare a customer quotation. Price is entered per metre and line totals are calculated automatically. Save quotations to your CRM or print / save as PDF.</p>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div class="field">
+            <label for="quoteNumber">Quotation Number</label>
+            <div style="display:flex;gap:6px;">
+              <input type="text" id="quoteNumber" class="input mono" style="font-weight:700;color:var(--navy);background:#f8fafc;" />
+              <button type="button" id="btnRefreshQuoteNo" class="btn btn-soft no-print" title="Generate new number">↻</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="quoteDate">Quotation Date</label>
+            <input type="date" id="quoteDate" class="input" />
+          </div>
+        </div>
+
+        <div id="quoteSelectorRow" class="grid-3" style="background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:12px;align-items:end;">
+          <div class="field" style="grid-column: span 2 / span 2;">
+            <label for="quoteCustomerSelect">Choose saved customer</label>
+            <select id="quoteCustomerSelect" class="select">
+              <option value="">Select a customer</option>
+            </select>
+          </div>
+          <button type="button" id="btnQuickNewCust" class="btn btn-navy">＋ Register new customer</button>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div class="field">
+            <label for="quoteCustomerName">Customer name</label>
+            <input type="text" id="quoteCustomerName" class="input" placeholder="Select a customer above or type name" />
+          </div>
+          <div class="field">
+            <label for="quoteCustomerPhone">Phone number</label>
+            <input type="tel" id="quoteCustomerPhone" class="input" placeholder="Auto-filled from customer register" />
+          </div>
+        </div>
+
+        <div style="margin-bottom:10px;">
+          <h3 style="font-size:14px;font-weight:800;color:var(--navy);margin-bottom:6px;">Quotation items</h3>
+          <div class="table-wrap">
+            <table class="quote-table">
+              <thead>
+                <tr>
+                  <th class="text-center" style="width:40px;">No</th>
+                  <th>Description</th>
+                  <th style="width:92px;">Gauge</th>
+                  <th style="width:110px;">Colour</th>
+                  <th style="width:96px;">Size (m)</th>
+                  <th style="width:82px;">Pieces</th>
+                  <th class="text-right" style="width:98px;">Total Metres</th>
+                  <th class="text-right" style="width:126px;">Price / Metre (KES)</th>
+                  <th class="text-right" style="width:126px;">Total (KES)</th>
+                  <th class="text-center quote-col-rm" style="width:42px;">×</th>
+                </tr>
+              </thead>
+              <tbody id="quoteItemsBody"></tbody>
+            </table>
+          </div>
+          <div style="margin-top:8px;">
+            <button type="button" id="btnAddQuoteRow" class="btn btn-sm btn-outline">＋ Add item</button>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:2px solid var(--border);">
+          <div style="font-size:12px;color:var(--muted);">Total Metres = Size × Pieces &nbsp;|&nbsp; Total (KES) = Total Metres × Price / Metre</div>
+          <div style="text-align:right;">
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted);">Grand Total:</div>
+            <div id="quoteGrandTotal" class="tabular" style="font-size:26px;font-weight:800;color:var(--navy);">KES 0.00</div>
+          </div>
+        </div>
+
+        <div id="quoteActionsRow" class="form-actions">
+          <button type="button" id="btnNewBlankQuote" class="btn btn-soft">New Blank</button>
+          <button type="button" id="btnSaveQuote" class="btn btn-primary">Save Quotation</button>
+          <button type="button" id="btnPrintQuote" class="btn btn-navy">Print / Save PDF</button>
+        </div>
+      </div>
+
+      <div id="savedQuotationsCard" class="card">
+        <div class="section-head">
+          <h3 class="section-title" style="font-size:16px;">Saved Quotations</h3>
+        </div>
+        <div id="savedQuotationsList" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- 6. BODA LEADS -->
+    <section id="view-bodas" class="view-section hidden">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Boda Leads</h2>
+            <p class="section-sub">Register Boda Boda rider partners and track referral rewards</p>
+          </div>
+          <button type="button" id="btnCancelBodaEdit" class="btn btn-sm btn-soft hidden">Cancel edit</button>
+        </div>
+        <form id="bodaForm">
+          <input type="hidden" id="bodaId" />
+          <div class="grid-3">
+            <div class="field">
+              <label for="bodaName">Rider Name *</label>
+              <input type="text" id="bodaName" class="input" required placeholder="e.g. Benson Kiptoo" />
+            </div>
+            <div class="field">
+              <label for="bodaPhone">Phone Number *</label>
+              <input type="tel" id="bodaPhone" class="input" required placeholder="e.g. 0745667788" />
+            </div>
+            <div class="field">
+              <label for="bodaArea">Stage / Location</label>
+              <input type="text" id="bodaArea" class="input" list="northRiftAreas" placeholder="e.g. Kapseret Stage" />
+            </div>
+            <div class="field">
+              <label for="bodaReferrals">Referrals Logged</label>
+              <input type="number" id="bodaReferrals" class="input" min="0" value="0" />
+            </div>
+            <div class="field">
+              <label for="bodaReward">Reward Amount (KES)</label>
+              <input type="number" id="bodaReward" class="input" min="0" step="50" value="0" />
+            </div>
+            <div class="field">
+              <label for="bodaStatus">Reward Status</label>
+              <select id="bodaStatus" class="select">
+                <option value="Pending">Pending</option>
+                <option value="Paid">Paid</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" style="margin-top:10px;">
+            <label for="bodaNotes">Notes</label>
+            <textarea id="bodaNotes" class="textarea" placeholder="Stage details, preferred M-Pesa number…"></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" id="btnSaveBoda" class="btn btn-primary">Save Boda Partner</button>
+          </div>
+        </form>
+      </div>
+      <div id="bodasList" class="grid-3"></div>
+    </section>
+
+    <!-- 7. DAILY PLANNER -->
+    <section id="view-planner" class="view-section hidden">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Daily Planner</h2>
+            <p class="section-sub">10X daily activity checklist &amp; follow-ups</p>
+          </div>
+        </div>
+        <form id="plannerForm" class="grid-3" style="align-items:end;">
+          <div class="field" style="grid-column: span 2 / span 2;">
+            <label for="taskText">Activity / Task *</label>
+            <input type="text" id="taskText" class="input" required placeholder="e.g. Call Kiprop on Versatile 28G quote" />
+          </div>
+          <div class="field">
+            <label for="taskDate">Date</label>
+            <input type="date" id="taskDate" class="input" />
+          </div>
+          <div class="form-actions" style="grid-column: 1 / -1; margin-top:0;">
+            <button type="submit" class="btn btn-navy">＋ Add Task</button>
+          </div>
+        </form>
+        <div id="plannerTasksList" style="margin-top:14px;display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h3 class="section-title" style="font-size:16px;">Due &amp; Overdue Follow-Ups</h3>
+            <p class="section-sub">Auto-pulled from Customers &amp; Site Visits</p>
+          </div>
+        </div>
+        <div id="plannerFollowUpsList" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- 8. SALES & PAYMENTS -->
+    <section id="view-sales" class="view-section hidden">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Sales &amp; Payments (Lipa Pole Pole)</h2>
+            <p class="section-sub">Record confirmed orders and track installment payments</p>
+          </div>
+          <button type="button" id="btnCancelSaleEdit" class="btn btn-sm btn-soft hidden">Cancel edit</button>
+        </div>
+        <form id="saleForm">
+          <input type="hidden" id="saleId" />
+          <div class="grid-3">
+            <div class="field">
+              <label for="saleCustomer">Customer *</label>
+              <input type="text" id="saleCustomer" class="input" required placeholder="e.g. Samuel Rotich" />
+            </div>
+            <div class="field">
+              <label for="salePhone">Phone</label>
+              <input type="tel" id="salePhone" class="input" placeholder="e.g. 0701554433" />
+            </div>
+            <div class="field">
+              <label for="saleProduct">Product Summary</label>
+              <input type="text" id="saleProduct" class="input" placeholder="e.g. Versatile 28G Charcoal 180m" />
+            </div>
+            <div class="field">
+              <label for="saleTotal">Total Amount (KES) *</label>
+              <input type="number" id="saleTotal" class="input" min="0" step="1" required placeholder="e.g. 133000" />
+            </div>
+            <div class="field">
+              <label for="saleMode">Payment Mode</label>
+              <select id="saleMode" class="select">
+                <option value="Lipa Pole Pole / Installment">Lipa Pole Pole / Installment</option>
+                <option value="M-Pesa">M-Pesa</option>
+                <option value="Cash">Cash</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="saleStatus">Order Status</label>
+              <select id="saleStatus" class="select">
+                <option value="Open">Open</option>
+                <option value="In Production">In Production</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Fully Paid">Fully Paid</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="saleDeliveryDate">Delivery Date</label>
+              <input type="date" id="saleDeliveryDate" class="input" />
+            </div>
+            <div class="field">
+              <label for="saleInitialPaid">Initial Deposit Paid (KES)</label>
+              <input type="number" id="saleInitialPaid" class="input" min="0" value="0" />
+            </div>
+          </div>
+          <div class="field" style="margin-top:10px;">
+            <label for="saleNotes">Notes</label>
+            <textarea id="saleNotes" class="textarea" placeholder="Delivery instructions, colour notes…"></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" id="btnSaveSale" class="btn btn-green">Save Sales Order</button>
+          </div>
+        </form>
+      </div>
+      <div id="salesList" class="grid-2"></div>
+    </section>
+
+    <!-- 9. MANAGEMENT DASHBOARD -->
+    <section id="view-management" class="view-section hidden">
+      <div id="mgmtKpis" class="grid-4"></div>
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="section-title" style="font-size:15px;margin-bottom:12px;">Pipeline Value by Product</h3>
+          <div id="chartProducts"></div>
+        </div>
+        <div class="card">
+          <h3 class="section-title" style="font-size:15px;margin-bottom:12px;">Leads by North Rift Location</h3>
+          <div id="chartLocations"></div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="section-title" style="font-size:15px;margin-bottom:12px;">Sales vs Collected vs Lipa Pole Pole Balance</h3>
+          <div id="chartSales"></div>
+        </div>
+        <div class="card">
+          <h3 class="section-title" style="font-size:15px;margin-bottom:12px;">Fundi Rewards: Paid vs Pending</h3>
+          <div id="chartRewards"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. REPORTS & BACKUP -->
+    <section id="view-reports" class="view-section hidden">
+      <div class="card">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">Reports &amp; Backup</h2>
+            <p class="section-sub">Export/Import JSON backups, CSV customer lists, or reset sample data</p>
+          </div>
+        </div>
+        <div class="grid-4">
+          <button type="button" id="btnExportJSON" class="btn btn-navy">Export JSON Backup</button>
+          <label class="btn btn-primary" style="cursor:pointer;">
+            Import JSON Backup
+            <input type="file" id="inputImportJSON" accept=".json,application/json" class="hidden" />
+          </label>
+          <button type="button" id="btnExportCSV" class="btn btn-green">Export Customers CSV</button>
+          <label class="btn btn-outline" style="cursor:pointer;">
+            Import Customers CSV
+            <input type="file" id="inputImportCSV" accept=".csv,text/csv" class="hidden" />
+          </label>
+        </div>
+        <div style="margin-top:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+          <span id="storageStats" style="font-size:12px;color:var(--muted);font-weight:600;"></span>
+          <button type="button" id="btnResetDemo" class="btn btn-sm btn-danger-soft">Reset Sample Data</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <h3 class="section-title" style="font-size:15px;">Sales &amp; Pipeline Summary</h3>
+        </div>
+        <pre id="reportsSummaryText" style="white-space:pre-wrap;font-size:12px;background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:12px;margin:0;color:#1e293b;"></pre>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       MOBILE FIXED BOTTOM NAVIGATION BAR (5 SVG ICONS)
+  ===================================================================== -->
+  <nav class="mobile-nav no-print" aria-label="Mobile Navigation">
+    <button type="button" class="mobile-nav-btn" data-nav="dashboard">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-8 9 8"></path><path d="M5 10v10h14V10"></path></svg>
+      <span>Dashboard</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-nav="site-visits">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+      <span>Site Visits</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-nav="fundis">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+      <span>Fundis</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-nav="quotations">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+      <span>Quotes</span>
+    </button>
+    <button type="button" id="btnMobileMore" class="mobile-nav-btn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+      <span>More</span>
+    </button>
+  </nav>
+
+  <!-- Mobile More Drawer -->
+  <div id="moreDrawer" class="overlay hidden no-print">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h3 style="font-size:16px;font-weight:800;color:var(--navy);">More Modules</h3>
+          <p style="font-size:11px;color:var(--muted);">URSA MABATI ELDORET CRM</p>
+        </div>
+        <button type="button" class="btn btn-sm btn-soft" data-close="moreDrawer">✕</button>
+      </div>
+      <div id="moreDrawerGrid" class="modal-body more-grid" style="display:grid;"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Quick Register Customer (from Quotation Generator) -->
+  <div id="quickCustModal" class="overlay hidden no-print">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 style="font-size:16px;font-weight:800;color:var(--navy);">Register New Customer</h3>
+        <button type="button" class="btn btn-sm btn-soft" data-close="quickCustModal">✕</button>
+      </div>
+      <form id="quickCustForm" class="modal-body">
+        <div class="field">
+          <label for="qcName">Customer name *</label>
+          <input type="text" id="qcName" class="input" required />
+        </div>
+        <div class="field">
+          <label for="qcPhone">Phone number *</label>
+          <input type="tel" id="qcPhone" class="input" required />
+        </div>
+        <div class="field">
+          <label for="qcArea">Location / area</label>
+          <input type="text" id="qcArea" class="input" list="northRiftAreas" placeholder="e.g. Eldoret Town" />
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-soft" data-close="quickCustModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save &amp; Select</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Log Fundi Referral / Cash Reward -->
+  <div id="fundiRewardModal" class="overlay hidden no-print">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 style="font-size:16px;font-weight:800;color:var(--navy);">Log Referral / Cash Reward</h3>
+        <button type="button" class="btn btn-sm btn-soft" data-close="fundiRewardModal">✕</button>
+      </div>
+      <form id="fundiRewardForm" class="modal-body">
+        <div class="field">
+          <label for="frFundiId">Fundi *</label>
+          <select id="frFundiId" class="select" required></select>
+        </div>
+        <div class="field">
+          <label for="frCustomer">Customer / Project Name *</label>
+          <input type="text" id="frCustomer" class="input" required placeholder="e.g. Kiprop Residence" />
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="frAmount">Reward Amount (KES) *</label>
+            <input type="number" id="frAmount" class="input" min="0" step="50" required placeholder="e.g. 2000" />
+          </div>
+          <div class="field">
+            <label for="frStatus">Status</label>
+            <select id="frStatus" class="select">
+              <option value="Pending">Pending</option>
+              <option value="Paid">Paid</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="frDate">Date</label>
+          <input type="date" id="frDate" class="input" />
+        </div>
+        <div class="field">
+          <label for="frNotes">Notes</label>
+          <input type="text" id="frNotes" class="input" placeholder="e.g. 200m Versatile 28G" />
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-soft" data-close="fundiRewardModal">Cancel</button>
+          <button type="submit" class="btn btn-green">Save Reward</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Log Installment Payment -->
+  <div id="paymentModal" class="overlay hidden no-print">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 style="font-size:16px;font-weight:800;color:var(--navy);">Log Installment Payment</h3>
+        <button type="button" class="btn btn-sm btn-soft" data-close="paymentModal">✕</button>
+      </div>
+      <form id="paymentForm" class="modal-body">
+        <input type="hidden" id="paySaleId" />
+        <div id="paySaleLabel" style="font-size:13px;font-weight:700;color:var(--navy);background:#f8fafc;padding:8px 10px;border-radius:8px;border:1px solid var(--border);"></div>
+        <div class="field">
+          <label for="payAmount">Amount Paid (KES) *</label>
+          <input type="number" id="payAmount" class="input" min="1" step="1" required />
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="payDate">Date</label>
+            <input type="date" id="payDate" class="input" />
+          </div>
+          <div class="field">
+            <label for="payRef">M-Pesa Ref / Receipt</label>
+            <input type="text" id="payRef" class="input" placeholder="e.g. SJK42XY..." />
+          </div>
+        </div>
+        <div class="field">
+          <label for="payNotes">Notes</label>
+          <input type="text" id="payNotes" class="input" placeholder="Optional note" />
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-soft" data-close="paymentModal">Cancel</button>
+          <button type="submit" class="btn btn-green">Record Payment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       PURE VANILLA JAVASCRIPT (Zero External Dependencies)
+  ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'ursa_mabati_eldoret_crm_v5';
+      var DEFAULT_AREAS = [
+        'Eldoret Town', 'Kuinet', 'Kapseret', 'Turbo',
+        'Burnt Forest', 'Ziwa', 'Moiben', 'Iten', 'Kapsabet'
+      ];
+      var INTEREST_LEVELS = [
+        'New lead', 'Warm', 'Hot', 'Quoted', 'Converted', 'Not interested'
+      ];
+      var VISIT_OUTCOMES = [
+        'Interested', 'Quoted', 'Follow-up Needed', 'Not Interested', 'Won / Ordered'
+      ];
+      var FUNDI_RELS = [
+        'New', 'Contacted', 'Active Partner', 'VIP Referrer', 'Inactive'
+      ];
+
+      var SVG_ICONS = {
+        dashboard: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-8 9 8"></path><path d="M5 10v10h14V10"></path></svg>',
+        customers: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>',
+        'site-visits': '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>',
+        fundis: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>',
+        bodas: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3"></circle><circle cx="18.5" cy="17.5" r="3"></circle><path d="M8.5 17.5h7l-2-6h-3z"></path></svg>',
+        planner: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>',
+        sales: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>',
+        quotations: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>',
+        management: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>',
+        reports: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>'
+      };
+
+      var MODULES = [
+        { id: 'dashboard', label: 'Dashboard', inMore: false },
+        { id: 'customers', label: 'Customers', inMore: true },
+        { id: 'site-visits', label: 'Site Visits', inMore: false },
+        { id: 'fundis', label: 'Fundi Management', inMore: false },
+        { id: 'bodas', label: 'Boda Leads', inMore: true },
+        { id: 'planner', label: 'Daily Planner', inMore: true },
+        { id: 'sales', label: 'Sales & Payments', inMore: true },
+        { id: 'quotations', label: 'Quotations', inMore: false },
+        { id: 'management', label: 'Management Dashboard', inMore: true },
+        { id: 'reports', label: 'Reports', inMore: true }
+      ];
+
+      /* ---------------- SAFE STORAGE WRAPPER ---------------- */
+      var memoryStore = {};
+      function safeGetItem(key) {
+        try {
+          if (typeof window !== 'undefined' && window.localStorage) {
+            return window.localStorage.getItem(key);
+          }
+        } catch (err) {
+          return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+        }
+        return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+      }
+
+      function safeSetItem(key, val) {
+        memoryStore[key] = val;
+        try {
+          if (typeof window !== 'undefined' && window.localStorage) {
+            window.localStorage.setItem(key, val);
+          }
+        } catch (err) {
+          // Silently continue with in-memory storage fallback
+        }
+      }
+
+      /* ---------------- HELPERS ---------------- */
+      function byId(id) {
+        return document.getElementById(id);
+      }
+
+      function escapeHtml(str) {
+        return String(str === null || str === undefined ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function todayISO() {
+        var d = new Date();
+        var p = function (n) { return String(n).padStart(2, '0'); };
+        return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+      }
+
+      function todayMMDDYYYY() {
+        var d = new Date();
+        var p = function (n) { return String(n).padStart(2, '0'); };
+        return p(d.getMonth() + 1) + '/' + p(d.getDate()) + '/' + d.getFullYear();
+      }
+
+      function genQuoteNo() {
+        var d = new Date();
+        var p = function (n) { return String(n).padStart(2, '0'); };
+        return 'URSA-Q-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' +
+          p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds());
+      }
+
+      function fmtKES(num, dec) {
+        var n = Number(num);
+        if (!isFinite(n)) n = 0;
+        var digits = dec === undefined ? 2 : dec;
+        return 'KES ' + n.toLocaleString('en-KE', {
+          minimumFractionDigits: digits,
+          maximumFractionDigits: digits
+        });
+      }
+
+      function cleanPhoneForWA(raw) {
+        var d = String(raw || '').replace(/\D/g, '');
+        if (d.indexOf('0') === 0 && d.length === 10) return '254' + d.slice(1);
+        if ((d.indexOf('7') === 0 || d.indexOf('1') === 0) && d.length === 9) return '254' + d;
+        return d;
+      }
+
+      function actionLinksHtml(phone, name) {
+        var telClean = String(phone || '').replace(/[^\d+]/g, '');
+        var wa = cleanPhoneForWA(phone);
+        var out = '';
+        if (telClean) {
+          out += '<a class="btn btn-sm btn-navy" href="tel:' + escapeHtml(telClean) + '">Call</a>';
+        }
+        if (wa) {
+          var msg = encodeURIComponent('Hello ' + (name || 'there') + ', this is URSA MABATI ELDORET.');
+          out += '<a class="btn btn-sm btn-green" target="_blank" rel="noopener noreferrer" href="https://wa.me/' + escapeHtml(wa) + '?text=' + msg + '">WhatsApp</a>';
+        }
+        return out;
+      }
+
+      function showToast(msg, isError) {
+        var wrap = byId('toastWrap');
+        if (!wrap) return;
+        var el = document.createElement('div');
+        el.className = 'toast' + (isError ? ' error' : '');
+        var span = document.createElement('span');
+        span.textContent = msg;
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = '✕';
+        btn.style.cssText = 'background:transparent;border:none;color:#fff;font-weight:700;cursor:pointer;';
+        btn.addEventListener('click', function () { el.remove(); });
+        el.appendChild(span);
+        el.appendChild(btn);
+        wrap.appendChild(el);
+        setTimeout(function () { if (el.parentNode) el.remove(); }, 3200);
+      }
+
+      /* ---------------- SEED & DATA NORMALIZATION ---------------- */
+      function getSeedData() {
+        var t = todayISO();
+        return {
+          customers: [
+            { id: 'c1', name: 'Kiprop Cheruiyot', phone: '0712345678', area: 'Kuinet', product: 'Versatile', interest: 'Quoted', followUpDate: t, notes: '3-bedroom bungalow near Kuinet junction.' },
+            { id: 'c2', name: 'Faith Jepkosgei', phone: '0723456789', area: 'Kapseret', product: 'Box Profile 28G', interest: 'Warm', followUpDate: t, notes: 'Interested in charcoal grey sheets.' },
+            { id: 'c3', name: 'Samuel Rotich', phone: '0701554433', area: 'Turbo', product: 'Corrugated', interest: 'Converted', followUpDate: '', notes: 'Lipa Pole Pole installment buyer.' }
+          ],
+          siteVisits: [
+            {
+              id: 'sv1', customerName: 'Kiprop Cheruiyot', phone: '0712345678', location: 'Kuinet',
+              visitDate: t, product: 'Versatile', stage: 'Roofing Ready',
+              expectedCompletion: t, area: 185, budget: 145000, followUpDate: t,
+              outcome: 'Interested', purpose: 'Roof measurement & sample check',
+              notes: 'Send 28G Charcoal Versatile quotation.'
+            }
+          ],
+          fundis: [
+            { id: 'f1', name: 'John Mwangi', phone: '0722881122', area: 'Eldoret Town', spec: 'Roofing installation', rel: 'Active Partner', notes: '10+ years experience covering Eldoret town estates.' },
+            { id: 'f2', name: 'David Kiptoo', phone: '0711445566', area: 'Turbo', spec: 'Versatile & Tile', rel: 'VIP Referrer', notes: 'Fast finisher, prefers morning calls.' },
+            { id: 'f3', name: 'Peter Cheruiyot', phone: '0720334499', area: 'Ziwa', spec: 'Timber & Trusses', rel: 'Active Partner', notes: 'Handles large farm bungalows.' },
+            { id: 'f4', name: 'Joseph Rotich', phone: '0705778899', area: 'Kuinet', spec: 'Roofing installation', rel: 'New', notes: 'Strong network around Kuinet centre.' },
+            { id: 'f5', name: 'Daniel Kiprop', phone: '0790112233', area: 'Kapseret', spec: 'Gutters & Flashing', rel: 'New', notes: 'Referred by a previous customer.' },
+            { id: 'f6', name: 'Samuel Njoroge', phone: '0728556677', area: 'Burnt Forest', spec: 'General Construction', rel: 'New', notes: 'Available for rural site assessments.' }
+          ],
+          fundiRewards: [],
+          bodas: [
+            { id: 'b1', name: 'Benson Kiptoo', phone: '0745667788', area: 'Kapseret', referrals: 2, reward: 1000, status: 'Paid', notes: 'Stage chairman near Kapseret junction.' }
+          ],
+          tasks: [
+            { id: 't1', text: 'Follow up with Kiprop on Versatile quotation', date: t, done: false },
+            { id: 't2', text: 'Confirm Turbo delivery schedule', date: t, done: true }
+          ],
+          sales: [
+            {
+              id: 's1', customer: 'Samuel Rotich', phone: '0701554433',
+              product: 'Corrugated 30G', total: 133000, mode: 'Lipa Pole Pole / Installment',
+              status: 'Open', deliveryDate: t, notes: 'Weekly M-Pesa installments',
+              payments: [
+                { id: 'p1', amount: 95000, date: t, ref: 'SJK12AB99', notes: 'Initial deposit' }
+              ]
+            }
+          ],
+          quotations: []
+        };
+      }
+
+      function normalizeData(raw) {
+        var obj = (raw && typeof raw === 'object') ? raw : {};
+        var arr = function (v) { return Array.isArray(v) ? v : []; };
+        return {
+          customers: arr(obj.customers).map(function (c, i) {
+            return {
+              id: c.id || ('c-' + i + '-' + Date.now()),
+              name: String(c.name || 'Unnamed'),
+              phone: String(c.phone || ''),
+              area: String(c.area || c.zone || ''),
+              product: String(c.product || 'Versatile'),
+              interest: String(c.interest || c.stage || 'New lead'),
+              followUpDate: String(c.followUpDate || ''),
+              notes: String(c.notes || '')
+            };
+          }),
+          siteVisits: arr(obj.siteVisits).map(function (v, i) {
+            return {
+              id: v.id || ('sv-' + i + '-' + Date.now()),
+              customerName: String(v.customerName || 'Site'),
+              phone: String(v.phone || ''),
+              location: String(v.location || ''),
+              visitDate: String(v.visitDate || ''),
+              product: String(v.product || 'Versatile'),
+              stage: String(v.stage || 'Planning'),
+              expectedCompletion: String(v.expectedCompletion || ''),
+              area: Number(v.area) || 0,
+              budget: Number(v.budget) || 0,
+              followUpDate: String(v.followUpDate || ''),
+              outcome: String(v.outcome || 'Interested'),
+              purpose: String(v.purpose || ''),
+              notes: String(v.notes || '')
+            };
+          }),
+          fundis: arr(obj.fundis).map(function (f, i) {
+            return {
+              id: f.id || ('f-' + i + '-' + Date.now()),
+              name: String(f.name || 'Fundi'),
+              phone: String(f.phone || ''),
+              area: String(f.area || ''),
+              spec: String(f.spec || 'Roofing installation'),
+              rel: String(f.rel || 'New'),
+              notes: String(f.notes || '')
+            };
+          }),
+          fundiRewards: arr(obj.fundiRewards).map(function (r, i) {
+            return {
+              id: r.id || ('fr-' + i + '-' + Date.now()),
+              fundiId: String(r.fundiId || ''),
+              customer: String(r.customer || ''),
+              amount: Number(r.amount) || 0,
+              status: r.status === 'Paid' ? 'Paid' : 'Pending',
+              date: String(r.date || todayISO()),
+              notes: String(r.notes || r.note || '')
+            };
+          }),
+          bodas: arr(obj.bodas).map(function (b, i) {
+            return {
+              id: b.id || ('b-' + i + '-' + Date.now()),
+              name: String(b.name || 'Rider'),
+              phone: String(b.phone || ''),
+              area: String(b.area || b.zone || ''),
+              referrals: Number(b.referrals) || 0,
+              reward: Number(b.reward) || 0,
+              status: b.status === 'Paid' ? 'Paid' : 'Pending',
+              notes: String(b.notes || '')
+            };
+          }),
+          tasks: arr(obj.tasks).map(function (t, i) {
+            return {
+              id: t.id || ('t-' + i + '-' + Date.now()),
+              text: String(t.text || ''),
+              date: String(t.date || todayISO()),
+              done: Boolean(t.done)
+            };
+          }),
+          sales: arr(obj.sales).map(function (s, i) {
+            var payments = Array.isArray(s.payments) ? s.payments : [];
+            if (payments.length === 0 && Number(s.paid) > 0) {
+              payments = [{ id: 'p-legacy-' + i, amount: Number(s.paid), date: todayISO(), ref: '', notes: 'Migrated balance' }];
+            }
+            return {
+              id: s.id || ('s-' + i + '-' + Date.now()),
+              customer: String(s.customer || 'Customer'),
+              phone: String(s.phone || ''),
+              product: String(s.product || ''),
+              total: Number(s.total) || 0,
+              mode: String(s.mode || 'Lipa Pole Pole / Installment'),
+              status: String(s.status || 'Open'),
+              deliveryDate: String(s.deliveryDate || ''),
+              notes: String(s.notes || ''),
+              payments: payments
+            };
+          }),
+          quotations: arr(obj.quotations)
+        };
+      }
+
+      function loadStateData() {
+        try {
+          var raw = safeGetItem(STORAGE_KEY);
+          if (!raw) {
+            // Try older key gracefully if present
+            raw = safeGetItem('ursa_mabati_eldoret_crm_v4');
+          }
+          if (!raw) {
+            var seed = getSeedData();
+            safeSetItem(STORAGE_KEY, JSON.stringify(seed));
+            return seed;
+          }
+          return normalizeData(JSON.parse(raw));
+        } catch (err) {
+          byId('errorNotice').classList.remove('hidden');
+          byId('errorNoticeText').textContent = 'Notice: Could not read saved data cleanly. Running safe fallback.';
+          return getSeedData();
+        }
+      }
+
+      var state = {
+        activeTab: 'dashboard',
+        custInterestFilter: 'ALL',
+        fundiRewardFilter: 'ALL',
+        quoteRows: [
+          { description: '', gauge: '', colour: '', size: '', pieces: '', price: '' },
+          { description: '', gauge: '', colour: '', size: '', pieces: '', price: '' }
+        ],
+        data: loadStateData()
+      };
+
+      function persist() {
+        try {
+          safeSetItem(STORAGE_KEY, JSON.stringify(state.data));
+        } catch (err) {
+          showToast('Storage warning — consider exporting JSON backup.', true);
+        }
+        renderAll();
+      }
+
+      function salePaidTotal(sale) {
+        return (sale.payments || []).reduce(function (sum, p) { return sum + (Number(p.amount) || 0); }, 0);
+      }
+
+      /* ---------------- NAVIGATION ---------------- */
+      function renderNavigation() {
+        var desk = byId('desktopNavItems');
+        desk.innerHTML = MODULES.map(function (m) {
+          var cls = 'nav-tab' + (state.activeTab === m.id ? ' active' : '');
+          return '<button type="button" class="' + cls + '" data-nav="' + escapeHtml(m.id) + '">' +
+            SVG_ICONS[m.id] + '<span>' + escapeHtml(m.label) + '</span></button>';
+        }).join('');
+
+        var moreGrid = byId('moreDrawerGrid');
+        moreGrid.innerHTML = MODULES.filter(function (m) { return m.inMore; }).map(function (m) {
+          var cls = 'more-item' + (state.activeTab === m.id ? ' active' : '');
+          return '<button type="button" class="' + cls + '" data-nav="' + escapeHtml(m.id) + '">' +
+            SVG_ICONS[m.id] + '<span>' + escapeHtml(m.label) + '</span></button>';
+        }).join('');
+
+        var mobileBtns = document.querySelectorAll('.mobile-nav-btn[data-nav]');
+        for (var i = 0; i < mobileBtns.length; i++) {
+          var b = mobileBtns[i];
+          b.classList.toggle('active', b.getAttribute('data-nav') === state.activeTab);
+        }
+        var moreActive = MODULES.some(function (m) { return m.inMore && m.id === state.activeTab; });
+        byId('btnMobileMore').classList.toggle('active', moreActive);
+      }
+
+      function switchTab(id) {
+        state.activeTab = id;
+        MODULES.forEach(function (m) {
+          var sec = byId('view-' + m.id);
+          if (sec) sec.classList.toggle('hidden', m.id !== id);
+        });
+        byId('moreDrawer').classList.add('hidden');
+        renderNavigation();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        renderAll();
+      }
+
+      /* ---------------- DATALIST ---------------- */
+      function collectAllAreas() {
+        var set = {};
+        DEFAULT_AREAS.forEach(function (a) { set[a] = true; });
+        state.data.customers.forEach(function (c) { if (c.area) set[c.area.trim()] = true; });
+        state.data.siteVisits.forEach(function (v) { if (v.location) set[v.location.trim()] = true; });
+        state.data.fundis.forEach(function (f) { if (f.area) set[f.area.trim()] = true; });
+        state.data.bodas.forEach(function (b) { if (b.area) set[b.area.trim()] = true; });
+        return Object.keys(set).filter(Boolean).sort();
+      }
+
+      function renderAreaDatalist() {
+        var areas = collectAllAreas();
+        byId('northRiftAreas').innerHTML = areas.map(function (a) {
+          return '<option value="' + escapeHtml(a) + '"></option>';
+        }).join('');
+
+        var af = byId('custAreaFilter');
+        var cur = af.value || 'ALL';
+        af.innerHTML = '<option value="ALL">All Areas</option>' + areas.map(function (a) {
+          return '<option value="' + escapeHtml(a) + '">' + escapeHtml(a) + '</option>';
+        }).join('');
+        af.value = (areas.indexOf(cur) >= 0) ? cur : 'ALL';
+      }
+
+      /* ---------------- PRIORITY FOLLOW-UPS ---------------- */
+      function getDueFollowUps() {
+        var t = todayISO();
+        var items = [];
+        state.data.customers.forEach(function (c) {
+          if (c.followUpDate && c.followUpDate <= t && c.interest !== 'Converted' && c.interest !== 'Not interested') {
+            items.push({ source: 'Customer', name: c.name, phone: c.phone, area: c.area, date: c.followUpDate, detail: c.product + ' • ' + c.interest });
+          }
+        });
+        state.data.siteVisits.forEach(function (v) {
+          if (v.followUpDate && v.followUpDate <= t && v.outcome !== 'Won / Ordered' && v.outcome !== 'Not Interested') {
+            items.push({ source: 'Site Visit', name: v.customerName, phone: v.phone, area: v.location, date: v.followUpDate, detail: v.product + ' • ' + v.outcome });
+          }
+        });
+        items.sort(function (a, b) { return a.date.localeCompare(b.date); });
+        return items;
+      }
+
+      /* ---------------- 1. DASHBOARD ---------------- */
+      function renderDashboard() {
+        var activeLeads = state.data.customers.filter(function (c) {
+          return c.interest !== 'Converted' && c.interest !== 'Not interested';
+        }).length;
+        var qVal = state.data.quotations.reduce(function (s, q) { return s + (Number(q.grandTotal) || 0); }, 0);
+        var due = getDueFollowUps();
+        var openSales = state.data.sales.filter(function (s) { return salePaidTotal(s) < s.total; });
+        var totalBal = openSales.reduce(function (s, x) { return s + Math.max(0, x.total - salePaidTotal(x)); }, 0);
+
+        byId('kpiDashLeads').textContent = activeLeads;
+        byId('kpiDashQuotes').textContent = state.data.quotations.length;
+        byId('kpiDashQuoteVal').textContent = fmtKES(qVal, 0) + ' pipeline';
+        byId('kpiDashFollowUps').textContent = due.length;
+        byId('kpiDashOpenOrders').textContent = openSales.length;
+        byId('kpiDashBalance').textContent = fmtKES(totalBal, 0) + ' balance';
+
+        var html = due.length ? due.map(function (it) {
+          var isOverdue = it.date < todayISO();
+          return '<div class="entity-card" style="padding:12px;">' +
+            '<div class="entity-head">' +
+              '<div>' +
+                '<div class="entity-title">' + escapeHtml(it.name) + '</div>' +
+                '<div class="entity-meta">' + escapeHtml(it.area || 'North Rift') + ' • ' + escapeHtml(it.detail) + '</div>' +
+              '</div>' +
+              '<span class="badge ' + (isOverdue ? 'badge-red' : 'badge-amber') + '">' + escapeHtml(isOverdue ? 'Overdue: ' + it.date : 'Today') + '</span>' +
+            '</div>' +
+            '<div class="btn-group">' + actionLinksHtml(it.phone, it.name) + '<span class="badge badge-navy">' + escapeHtml(it.source) + '</span></div>' +
+          '</div>';
+        }).join('') : '<div class="empty-state" style="grid-column:1/-1;">No follow-ups due today. You are all caught up!</div>';
+        byId('dashPriorityList').innerHTML = html;
+      }
+
+      /* ---------------- 2. CUSTOMERS & PROSPECTS ---------------- */
+      function resetCustForm() {
+        byId('customerForm').reset();
+        byId('custId').value = '';
+        byId('custInterest').value = 'New lead';
+        byId('btnSaveCust').textContent = 'Save record';
+        byId('btnCancelCustEdit').classList.add('hidden');
+      }
+
+      function renderCustomers() {
+        var pills = ['ALL'].concat(INTEREST_LEVELS);
+        byId('custInterestPills').innerHTML = pills.map(function (p) {
+          var active = state.custInterestFilter === p;
+          return '<button type="button" class="pill-btn' + (active ? ' active' : '') + '" data-cust-pill="' + escapeHtml(p) + '">' +
+            escapeHtml(p === 'ALL' ? 'All' : p) + '</button>';
+        }).join('');
+
+        var q = (byId('custSearch').value || '').toLowerCase();
+        var af = byId('custAreaFilter').value || 'ALL';
+        var list = state.data.customers.filter(function (c) {
+          if (state.custInterestFilter !== 'ALL' && c.interest !== state.custInterestFilter) return false;
+          if (af !== 'ALL' && c.area !== af) return false;
+          if (q && (c.name + ' ' + c.phone + ' ' + c.area + ' ' + c.product + ' ' + c.notes).toLowerCase().indexOf(q) === -1) return false;
+          return true;
+        });
+
+        var container = byId('customersList');
+        if (!list.length) {
+          container.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">No customers match your filter.</div>';
+          return;
+        }
+        container.innerHTML = list.map(function (c) {
+          var opts = INTEREST_LEVELS.map(function (lv) {
+            return '<option value="' + escapeHtml(lv) + '"' + (c.interest === lv ? ' selected' : '') + '>' + escapeHtml(lv) + '</option>';
+          }).join('');
+          return '<div class="entity-card">' +
+            '<div>' +
+              '<div class="entity-head">' +
+                '<div style="min-width:0;flex:1;">' +
+                  '<div class="entity-title">' + escapeHtml(c.name) + '</div>' +
+                  '<div class="entity-meta">' + escapeHtml(c.phone) + ' • ' + escapeHtml(c.product) + '</div>' +
+                '</div>' +
+                '<select class="inline-input" style="max-width:125px;flex:0 0 auto;" data-action="cust-interest" data-id="' + escapeHtml(c.id) + '" aria-label="Interest level">' + opts + '</select>' +
+              '</div>' +
+              '<div class="inline-edit-row">' +
+                '<span style="font-size:11px;font-weight:700;color:var(--muted);">Area:</span>' +
+                '<input type="text" class="inline-input" list="northRiftAreas" value="' + escapeHtml(c.area) + '" data-action="cust-area" data-id="' + escapeHtml(c.id) + '" placeholder="Type area..." />' +
+              '</div>' +
+              (c.followUpDate ? '<div style="margin-top:6px;"><span class="badge badge-sky">Follow-up: ' + escapeHtml(c.followUpDate) + '</span></div>' : '') +
+              (c.notes ? '<div class="entity-details" style="margin-top:8px;">' + escapeHtml(c.notes) + '</div>' : '') +
+            '</div>' +
+            '<div class="entity-actions">' +
+              '<div class="btn-group">' + actionLinksHtml(c.phone, c.name) +
+                '<button type="button" class="btn btn-sm btn-outline" data-action="cust-quote" data-id="' + escapeHtml(c.id) + '">Quote</button>' +
+              '</div>' +
+              '<div class="btn-group">' +
+                '<button type="button" class="btn btn-sm btn-soft" data-action="cust-edit" data-id="' + escapeHtml(c.id) + '">Edit</button>' +
+                '<button type="button" class="btn btn-sm btn-danger-soft" data-action="cust-del" data-id="' + escapeHtml(c.id) + '">Del</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      /* ---------------- 3. SITE VISITS ---------------- */
+      function resetSvForm() {
+        byId('siteVisitForm').reset();
+        byId('svId').value = '';
+        byId('svVisitDate').value = todayISO();
+        byId('svProduct').value = 'Versatile';
+        byId('svStage').value = 'Planning';
+        byId('svOutcome').value = 'Interested';
+        byId('btnSaveSv').textContent = 'Save Site Visit';
+        byId('btnCancelSvEdit').classList.add('hidden');
+      }
+
+      function renderSiteVisits() {
+        var q = (byId('svSearch').value || '').toLowerCase();
+        var of = byId('svOutcomeFilter').value || 'ALL';
+        var list = state.data.siteVisits.filter(function (v) {
+          if (of !== 'ALL' && v.outcome !== of) return false;
+          if (q && (v.customerName + ' ' + v.location + ' ' + v.product + ' ' + v.purpose + ' ' + v.notes).toLowerCase().indexOf(q) === -1) return false;
+          return true;
+        });
+
+        var container = byId('siteVisitsList');
+        if (!list.length) {
+          container.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">No site visits found.</div>';
+          return;
+        }
+        container.innerHTML = list.map(function (v) {
+          var opts = VISIT_OUTCOMES.map(function (o) {
+            return '<option value="' + escapeHtml(o) + '"' + (v.outcome === o ? ' selected' : '') + '>' + escapeHtml(o) + '</option>';
+          }).join('');
+          return '<div class="entity-card">' +
+            '<div class="entity-head">' +
+              '<div>' +
+                '<div class="entity-title">' + escapeHtml(v.customerName) + '</div>' +
+                '<div class="entity-meta">' + escapeHtml(v.phone) + ' • ' + escapeHtml(v.location) + '</div>' +
+              '</div>' +
+              '<select class="inline-input" style="max-width:140px;flex:0 0 auto;" data-action="sv-outcome" data-id="' + escapeHtml(v.id) + '">' + opts + '</select>' +
+            '</div>' +
+            '<div class="entity-details" style="display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;">' +
+              '<div><strong>Product:</strong> ' + escapeHtml(v.product) + '</div>' +
+              '<div><strong>Stage:</strong> ' + escapeHtml(v.stage) + '</div>' +
+              '<div><strong>Area:</strong> ' + escapeHtml(v.area || 0) + ' m²</div>' +
+              '<div><strong>Budget:</strong> ' + escapeHtml(fmtKES(v.budget, 0)) + '</div>' +
+              '<div><strong>Visited:</strong> ' + escapeHtml(v.visitDate || '—') + '</div>' +
+              '<div><strong>Follow-up:</strong> ' + escapeHtml(v.followUpDate || '—') + '</div>' +
+            '</div>' +
+            (v.purpose ? '<div style="font-size:12px;"><strong>Purpose:</strong> ' + escapeHtml(v.purpose) + '</div>' : '') +
+            (v.notes ? '<div style="font-size:12px;color:#475569;">' + escapeHtml(v.notes) + '</div>' : '') +
+            '<div class="entity-actions">' +
+              '<div class="btn-group">' + actionLinksHtml(v.phone, v.customerName) + '</div>' +
+              '<div class="btn-group">' +
+                '<button type="button" class="btn btn-sm btn-soft" data-action="sv-edit" data-id="' + escapeHtml(v.id) + '">Edit</button>' +
+                '<button type="button" class="btn btn-sm btn-danger-soft" data-action="sv-del" data-id="' + escapeHtml(v.id) + '">Del</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      /* ---------------- 4. FUNDI MANAGEMENT ---------------- */
+      function resetFundiForm() {
+        byId('fundiForm').reset();
+        byId('fundiId').value = '';
+        byId('fundiSpec').value = 'Roofing installation';
+        byId('fundiRel').value = 'New';
+        byId('fundiFormTitle').textContent = 'Register a fundi';
+        byId('btnSaveFundi').textContent = 'Register fundi';
+        byId('btnCancelFundiEdit').classList.add('hidden');
+      }
+
+      function renderFundis() {
+        var pending = state.data.fundiRewards.filter(function (r) { return r.status === 'Pending'; })
+          .reduce(function (s, r) { return s + (Number(r.amount) || 0); }, 0);
+        var paid = state.data.fundiRewards.filter(function (r) { return r.status === 'Paid'; })
+          .reduce(function (s, r) { return s + (Number(r.amount) || 0); }, 0);
+
+        byId('kpiFundiCount').textContent = state.data.fundis.length;
+        byId('kpiFundiRewardsCount').textContent = state.data.fundiRewards.length;
+        byId('kpiFundiPending').textContent = fmtKES(pending, 0);
+        byId('kpiFundiPaid').textContent = fmtKES(paid, 0);
+
+        var q = (byId('fundiSearch').value || '').toLowerCase();
+        var rf = byId('fundiRelFilter').value || 'ALL';
+        var list = state.data.fundis.filter(function (f) {
+          if (rf !== 'ALL' && f.rel !== rf) return false;
+          if (q && (f.name + ' ' + f.phone + ' ' + f.area + ' ' + f.spec + ' ' + f.notes).toLowerCase().indexOf(q) === -1) return false;
+          return true;
+        });
+
+        var container = byId('fundisList');
+        if (!list.length) {
+          container.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">No fundis match your search.</div>';
+        } else {
+          container.innerHTML = list.map(function (f) {
+            var count = state.data.fundiRewards.filter(function (r) { return r.fundiId === f.id; }).length;
+            var opts = FUNDI_RELS.map(function (r) {
+              return '<option value="' + escapeHtml(r) + '"' + (f.rel === r ? ' selected' : '') + '>' + escapeHtml(r) + '</option>';
+            }).join('');
+            return '<div class="entity-card">' +
+              '<div>' +
+                '<div class="entity-head">' +
+                  '<div style="min-width:0;flex:1;">' +
+                    '<div class="entity-title">' + escapeHtml(f.name) + '</div>' +
+                    '<div class="entity-meta">' + escapeHtml(f.phone) + ' • ' + escapeHtml(f.area) + '</div>' +
+                  '</div>' +
+                  '<select class="inline-input" style="max-width:130px;flex:0 0 auto;" data-action="fundi-rel" data-id="' + escapeHtml(f.id) + '">' + opts + '</select>' +
+                '</div>' +
+                '<div style="margin-top:6px;"><span class="badge badge-navy">' + escapeHtml(f.spec) + '</span></div>' +
+                (f.notes ? '<div class="entity-details" style="margin-top:8px;">' + escapeHtml(f.notes) + '</div>' : '') +
+              '</div>' +
+              '<div class="entity-actions">' +
+                '<div class="btn-group">' + actionLinksHtml(f.phone, f.name) +
+                  '<button type="button" class="btn btn-sm btn-outline" data-action="fundi-reward" data-id="' + escapeHtml(f.id) + '">＋ Reward (' + count + ')</button>' +
+                '</div>' +
+                '<div class="btn-group">' +
+                  '<button type="button" class="btn btn-sm btn-soft" data-action="fundi-edit" data-id="' + escapeHtml(f.id) + '">Edit</button>' +
+                  '<button type="button" class="btn btn-sm btn-danger-soft" data-action="fundi-del" data-id="' + escapeHtml(f.id) + '">Del</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+        }
+
+        // Rewards log
+        var pillBtns = document.querySelectorAll('[data-fr-filter]');
+        for (var i = 0; i < pillBtns.length; i++) {
+          pillBtns[i].classList.toggle('active', pillBtns[i].getAttribute('data-fr-filter') === state.fundiRewardFilter);
+        }
+        var rList = state.data.fundiRewards.filter(function (r) {
+          return state.fundiRewardFilter === 'ALL' || r.status === state.fundiRewardFilter;
+        });
+        var rEl = byId('fundiRewardsList');
+        if (!rList.length) {
+          rEl.innerHTML = '<div class="empty-state">No referrals or cash rewards logged yet.</div>';
+          return;
+        }
+        rEl.innerHTML = rList.map(function (r) {
+          var fundi = state.data.fundis.find(function (f) { return f.id === r.fundiId; });
+          var isPaid = r.status === 'Paid';
+          return '<div class="entity-card" style="margin-bottom:8px;flex-direction:row;flex-wrap:wrap;align-items:center;background:' + (isPaid ? 'var(--green-bg)' : 'var(--amber-bg)') + ';">' +
+            '<div style="flex:1;min-width:180px;">' +
+              '<div class="entity-title" style="font-size:14px;">' + escapeHtml(r.customer) + ' <span style="font-size:12px;color:var(--muted);font-weight:600;">via ' + escapeHtml(fundi ? fundi.name : 'Fundi') + '</span></div>' +
+              '<div class="entity-meta">' + escapeHtml(r.date) + (r.notes ? ' • ' + escapeHtml(r.notes) : '') + '</div>' +
+            '</div>' +
+            '<div class="btn-group" style="align-items:center;">' +
+              '<strong class="tabular">' + escapeHtml(fmtKES(r.amount, 0)) + '</strong>' +
+              '<span class="badge ' + (isPaid ? 'badge-green' : 'badge-amber') + '">' + escapeHtml(r.status) + '</span>' +
+              '<button type="button" class="btn btn-sm btn-navy" data-action="fr-toggle" data-id="' + escapeHtml(r.id) + '">' + (isPaid ? 'Mark Pending' : 'Mark Paid') + '</button>' +
+              '<button type="button" class="btn btn-sm btn-danger-soft" data-action="fr-del" data-id="' + escapeHtml(r.id) + '">✕</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      /* ---------------- 5. QUOTATIONS ---------------- */
+      function refreshQuoteCustSelect() {
+        var sel = byId('quoteCustomerSelect');
+        var cur = sel.value;
+        sel.innerHTML = '<option value="">Select a customer</option>' + state.data.customers.map(function (c) {
+          return '<option value="' + escapeHtml(c.id) + '">' + escapeHtml(c.name) + ' (' + escapeHtml(c.phone) + ')</option>';
+        }).join('');
+        if (cur) sel.value = cur;
+      }
+
+      function recalcQuoteTotals() {
+        var grand = 0;
+        state.quoteRows.forEach(function (r, idx) {
+          var m = (parseFloat(r.size) || 0) * (parseFloat(r.pieces) || 0);
+          var tot = m * (parseFloat(r.price) || 0);
+          grand += tot;
+          var mCell = byId('qm-' + idx);
+          var tCell = byId('qt-' + idx);
+          if (mCell) mCell.textContent = (m % 1 === 0) ? String(m) : m.toFixed(2);
+          if (tCell) tCell.textContent = fmtKES(tot, 2);
+        });
+        byId('quoteGrandTotal').textContent = fmtKES(grand, 2);
+      }
+
+      function renderQuoteRows() {
+        var tbody = byId('quoteItemsBody');
+        tbody.innerHTML = state.quoteRows.map(function (r, i) {
+          return '<tr>' +
+            '<td class="text-center" style="font-weight:700;color:var(--muted);">' + (i + 1) + '</td>' +
+            '<td><input type="text" class="cell-input" data-qrow="' + i + '" data-qfield="description" value="' + escapeHtml(r.description) + '" placeholder="e.g. Versatile" /></td>' +
+            '<td><input type="text" class="cell-input" data-qrow="' + i + '" data-qfield="gauge" value="' + escapeHtml(r.gauge) + '" placeholder="28 / 30" /></td>' +
+            '<td><input type="text" class="cell-input" data-qrow="' + i + '" data-qfield="colour" value="' + escapeHtml(r.colour) + '" placeholder="Colour" /></td>' +
+            '<td><input type="number" min="0" step="0.01" class="cell-input" data-qrow="' + i + '" data-qfield="size" value="' + escapeHtml(r.size) + '" placeholder="0" /></td>' +
+            '<td><input type="number" min="0" step="1" class="cell-input" data-qrow="' + i + '" data-qfield="pieces" value="' + escapeHtml(r.pieces) + '" placeholder="0" /></td>' +
+            '<td id="qm-' + i + '" class="text-right tabular" style="font-weight:700;">0</td>' +
+            '<td><input type="number" min="0" step="0.01" class="cell-input text-right" data-qrow="' + i + '" data-qfield="price" value="' + escapeHtml(r.price) + '" placeholder="0" /></td>' +
+            '<td id="qt-' + i + '" class="text-right tabular" style="font-weight:800;color:var(--navy);">KES 0.00</td>' +
+            '<td class="text-center quote-col-rm"><button type="button" class="btn btn-sm btn-danger-soft" data-action="qrow-rm" data-idx="' + i + '">×</button></td>' +
+          '</tr>';
+        }).join('');
+        recalcQuoteTotals();
+      }
+
+      function resetQuoteForm() {
+        byId('quoteNumber').value = genQuoteNo();
+        byId('quoteDate').value = todayISO();
+        byId('quoteCustomerSelect').value = '';
+        byId('quoteCustomerName').value = '';
+        byId('quoteCustomerPhone').value = '';
+        state.quoteRows = [
+          { description: '', gauge: '', colour: '', size: '', pieces: '', price: '' },
+          { description: '', gauge: '', colour: '', size: '', pieces: '', price: '' }
+        ];
+        renderQuoteRows();
+      }
+
+      function renderSavedQuotes() {
+        var el = byId('savedQuotationsList');
+        if (!state.data.quotations.length) {
+          el.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">No saved quotations yet.</div>';
+          return;
+        }
+        el.innerHTML = state.data.quotations.map(function (q) {
+          return '<div class="entity-card">' +
+            '<div class="entity-head">' +
+              '<div>' +
+                '<div class="entity-title">' + escapeHtml(q.customerName) + '</div>' +
+                '<div class="entity-meta mono">' + escapeHtml(q.quoteNumber) + ' • ' + escapeHtml(q.date) + '</div>' +
+              '</div>' +
+              '<strong class="tabular" style="color:var(--red);">' + escapeHtml(fmtKES(q.grandTotal, 2)) + '</strong>' +
+            '</div>' +
+            '<div class="btn-group">' +
+              '<button type="button" class="btn btn-sm btn-navy" data-action="quote-load" data-id="' + escapeHtml(q.id) + '">Load / Edit</button>' +
+              '<button type="button" class="btn btn-sm btn-green" data-action="quote-sale" data-id="' + escapeHtml(q.id) + '">Convert to Sale</button>' +
+              '<button type="button" class="btn btn-sm btn-danger-soft" data-action="quote-del" data-id="' + escapeHtml(q.id) + '">Del</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      /* ---------------- 6. BODA LEADS ---------------- */
+      function resetBodaForm() {
+        byId('bodaForm').reset();
+        byId('bodaId').value = '';
+        byId('bodaReferrals').value = '0';
+        byId('bodaReward').value = '0';
+        byId('bodaStatus').value = 'Pending';
+        byId('btnSaveBoda').textContent = 'Save Boda Partner';
+        byId('btnCancelBodaEdit').classList.add('hidden');
+      }
+
+      function renderBodas() {
+        var el = byId('bodasList');
+        if (!state.data.bodas.length) {
+          el.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">No boda partners registered yet.</div>';
+          return;
+        }
+        el.innerHTML = state.data.bodas.map(function (b) {
+          var isPaid = b.status === 'Paid';
+          return '<div class="entity-card">' +
+            '<div class="entity-head">' +
+              '<div>' +
+                '<div class="entity-title">' + escapeHtml(b.name) + '</div>' +
+                '<div class="entity-meta">' + escapeHtml(b.phone) + ' • ' + escapeHtml(b.area) + '</div>' +
+              '</div>' +
+              '<span class="badge ' + (isPaid ? 'badge-green' : 'badge-amber') + '">' + escapeHtml(b.status) + '</span>' +
+            '</div>' +
+            '<div class="entity-details">Referrals: <strong>' + escapeHtml(b.referrals) + '</strong> • Reward: <strong>' + escapeHtml(fmtKES(b.reward, 0)) + '</strong>' + (b.notes ? '<br>' + escapeHtml(b.notes) : '') + '</div>' +
+            '<div class="entity-actions">' +
+              '<div class="btn-group">' + actionLinksHtml(b.phone, b.name) + '</div>' +
+              '<div class="btn-group">' +
+                '<button type="button" class="btn btn-sm btn-soft" data-action="boda-toggle" data-id="' + escapeHtml(b.id) + '">' + (isPaid ? 'Pending' : 'Mark Paid') + '</button>' +
+                '<button type="button" class="btn btn-sm btn-soft" data-action="boda-edit" data-id="' + escapeHtml(b.id) + '">Edit</button>' +
+                '<button type="button" class="btn btn-sm btn-danger-soft" data-action="boda-del" data-id="' + escapeHtml(b.id) + '">Del</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      /* ---------------- 7. DAILY PLANNER ---------------- */
+      function renderPlanner() {
+        var el = byId('plannerTasksList');
+        el.innerHTML = state.data.tasks.length ? state.data.tasks.map(function (t) {
+          return '<div class="entity-card" style="padding:10px 12px;flex-direction:row;align-items:center;justify-content:space-between;">' +
+            '<label style="display:flex;align-items:center;gap:10px;cursor:pointer;flex:1;min-width:0;">' +
+              '<input type="checkbox" data-action="task-toggle" data-id="' + escapeHtml(t.id) + '"' + (t.done ? ' checked' : '') + ' style="width:18px;height:18px;" />' +
+              '<span style="' + (t.done ? 'text-decoration:line-through;color:var(--muted);' : 'font-weight:600;color:var(--navy);') + '">' + escapeHtml(t.text) + '</span>' +
+            '</label>' +
+            '<div class="btn-group" style="align-items:center;">' +
+              '<span class="badge">' + escapeHtml(t.date) + '</span>' +
+              '<button type="button" class="btn btn-sm btn-danger-soft" data-action="task-del" data-id="' + escapeHtml(t.id) + '">✕</button>' +
+            '</div>' +
+          '</div>';
+        }).join('') : '<div class="empty-state">No tasks added yet.</div>';
+
+        var due = getDueFollowUps();
+        byId('plannerFollowUpsList').innerHTML = due.length ? due.map(function (it) {
+          return '<div class="entity-card" style="padding:12px;">' +
+            '<div class="entity-head">' +
+              '<div><div class="entity-title">' + escapeHtml(it.name) + '</div><div class="entity-meta">' + escapeHtml(it.detail) + ' • ' + escapeHtml(it.area) + '</div></div>' +
+              '<span class="badge badge-amber">' + escapeHtml(it.date) + '</span>' +
+            '</div>' +
+            '<div class="btn-group">' + actionLinksHtml(it.phone, it.name) + '</div>' +
+          '</div>';
+        }).join('') : '<div class="empty-state" style="grid-column:1/-1;">No due or overdue follow-ups.</div>';
+      }
+
+      /* ---------------- 8. SALES & PAYMENTS ---------------- */
+      function resetSaleForm() {
+        byId('saleForm').reset();
+        byId('saleId').value = '';
+        byId('saleInitialPaid').value = '0';
+        byId('btnSaveSale').textContent = 'Save Sales Order';
+        byId('btnCancelSaleEdit').classList.add('hidden');
+      }
+
+      function renderSales() {
+        var el = byId('salesList');
+        if (!state.data.sales.length) {
+          el.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">No sales orders recorded yet.</div>';
+          return;
+        }
+        el.innerHTML = state.data.sales.map(function (s) {
+          var paid = salePaidTotal(s);
+          var bal = Math.max(0, s.total - paid);
+          var pct = s.total > 0 ? Math.min(100, Math.round((paid / s.total) * 100)) : 0;
+          return '<div class="entity-card">' +
+            '<div class="entity-head">' +
+              '<div>' +
+                '<div class="entity-title">' + escapeHtml(s.customer) + '</div>' +
+                '<div class="entity-meta">' + escapeHtml(s.product) + ' • ' + escapeHtml(s.mode) + '</div>' +
+              '</div>' +
+              '<span class="badge ' + (bal === 0 ? 'badge-green' : 'badge-sky') + '">' + escapeHtml(s.status) + '</span>' +
+            '</div>' +
+            '<div>' +
+              '<div class="bar-label"><span>Paid: ' + escapeHtml(fmtKES(paid, 0)) + ' (' + pct + '%)</span><span style="color:var(--red);">Bal: ' + escapeHtml(fmtKES(bal, 0)) + '</span></div>' +
+              '<div class="bar-track"><div class="bar-fill green" style="width:' + pct + '%;"></div></div>' +
+            '</div>' +
+            '<div style="font-size:12px;color:var(--muted);">Total: <strong>' + escapeHtml(fmtKES(s.total, 0)) + '</strong>' + (s.deliveryDate ? ' • Delivery: ' + escapeHtml(s.deliveryDate) : '') + '</div>' +
+            '<div class="entity-actions">' +
+              '<div class="btn-group">' + actionLinksHtml(s.phone, s.customer) +
+                '<button type="button" class="btn btn-sm btn-green" data-action="sale-pay" data-id="' + escapeHtml(s.id) + '">＋ Payment</button>' +
+              '</div>' +
+              '<div class="btn-group">' +
+                '<button type="button" class="btn btn-sm btn-soft" data-action="sale-edit" data-id="' + escapeHtml(s.id) + '">Edit</button>' +
+                '<button type="button" class="btn btn-sm btn-danger-soft" data-action="sale-del" data-id="' + escapeHtml(s.id) + '">Del</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      /* ---------------- 9. MANAGEMENT DASHBOARD ---------------- */
+      function renderManagement() {
+        var totalSales = state.data.sales.reduce(function (s, x) { return s + (Number(x.total) || 0); }, 0);
+        var totalPaid = state.data.sales.reduce(function (s, x) { return s + salePaidTotal(x); }, 0);
+        var totalBal = Math.max(0, totalSales - totalPaid);
+        var fPaid = state.data.fundiRewards.filter(function (r) { return r.status === 'Paid'; }).reduce(function (s, r) { return s + r.amount; }, 0);
+        var fPend = state.data.fundiRewards.filter(function (r) { return r.status === 'Pending'; }).reduce(function (s, r) { return s + r.amount; }, 0);
+
+        byId('mgmtKpis').innerHTML =
+          '<div class="kpi-card"><div class="kpi-label">Total Sales</div><div class="kpi-value" style="font-size:18px;">' + escapeHtml(fmtKES(totalSales, 0)) + '</div></div>' +
+          '<div class="kpi-card"><div class="kpi-label">Collected</div><div class="kpi-value" style="font-size:18px;color:var(--green);">' + escapeHtml(fmtKES(totalPaid, 0)) + '</div></div>' +
+          '<div class="kpi-card"><div class="kpi-label">Balance Due</div><div class="kpi-value" style="font-size:18px;color:var(--red);">' + escapeHtml(fmtKES(totalBal, 0)) + '</div></div>' +
+          '<div class="kpi-card"><div class="kpi-label">Fundis</div><div class="kpi-value" style="font-size:18px;">' + state.data.fundis.length + '</div></div>';
+
+        // Product pipeline (from site visits budgets + customers)
+        var prodMap = {};
+        state.data.siteVisits.forEach(function (v) {
+          var k = v.product || 'Other';
+          prodMap[k] = (prodMap[k] || 0) + (Number(v.budget) || 0);
+        });
+        var prodKeys = Object.keys(prodMap);
+        var maxProd = Math.max(1, prodKeys.reduce(function (m, k) { return Math.max(m, prodMap[k]); }, 0));
+        byId('chartProducts').innerHTML = prodKeys.length ? prodKeys.map(function (k) {
+          var pct = Math.round((prodMap[k] / maxProd) * 100);
+          return '<div class="bar-row"><div class="bar-label"><span>' + escapeHtml(k) + '</span><span>' + escapeHtml(fmtKES(prodMap[k], 0)) + '</span></div>' +
+            '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%;"></div></div></div>';
+        }).join('') : '<div class="empty-state">Log site visit budgets to populate product pipeline.</div>';
+
+        // Leads by location
+        var locMap = {};
+        state.data.customers.forEach(function (c) {
+          var k = c.area || 'Unspecified';
+          locMap[k] = (locMap[k] || 0) + 1;
+        });
+        var locKeys = Object.keys(locMap);
+        var maxLoc = Math.max(1, locKeys.reduce(function (m, k) { return Math.max(m, locMap[k]); }, 0));
+        byId('chartLocations').innerHTML = locKeys.length ? locKeys.map(function (k) {
+          var pct = Math.round((locMap[k] / maxLoc) * 100);
+          return '<div class="bar-row"><div class="bar-label"><span>' + escapeHtml(k) + '</span><span>' + locMap[k] + '</span></div>' +
+            '<div class="bar-track"><div class="bar-fill red" style="width:' + pct + '%;"></div></div></div>';
+        }).join('') : '<div class="empty-state">No customer locations yet.</div>';
+
+        var maxS = Math.max(1, totalSales);
+        byId('chartSales').innerHTML =
+          '<div class="bar-row"><div class="bar-label"><span>Total Sales</span><span>' + escapeHtml(fmtKES(totalSales, 0)) + '</span></div><div class="bar-track"><div class="bar-fill" style="width:100%;"></div></div></div>' +
+          '<div class="bar-row"><div class="bar-label"><span>Collected</span><span>' + escapeHtml(fmtKES(totalPaid, 0)) + '</span></div><div class="bar-track"><div class="bar-fill green" style="width:' + Math.round((totalPaid / maxS) * 100) + '%;"></div></div></div>' +
+          '<div class="bar-row"><div class="bar-label"><span>Outstanding Balance</span><span>' + escapeHtml(fmtKES(totalBal, 0)) + '</span></div><div class="bar-track"><div class="bar-fill red" style="width:' + Math.round((totalBal / maxS) * 100) + '%;"></div></div></div>';
+
+        var maxF = Math.max(1, fPaid + fPend);
+        byId('chartRewards').innerHTML =
+          '<div class="bar-row"><div class="bar-label"><span>Paid</span><span>' + escapeHtml(fmtKES(fPaid, 0)) + '</span></div><div class="bar-track"><div class="bar-fill green" style="width:' + Math.round((fPaid / maxF) * 100) + '%;"></div></div></div>' +
+          '<div class="bar-row"><div class="bar-label"><span>Pending</span><span>' + escapeHtml(fmtKES(fPend, 0)) + '</span></div><div class="bar-track"><div class="bar-fill amber" style="width:' + Math.round((fPend / maxF) * 100) + '%;"></div></div></div>';
+      }
+
+      /* ---------------- 10. REPORTS & BACKUP ---------------- */
+      function renderReports() {
+        var totalSales = state.data.sales.reduce(function (s, x) { return s + x.total; }, 0);
+        var totalPaid = state.data.sales.reduce(function (s, x) { return s + salePaidTotal(x); }, 0);
+        var qTotal = state.data.quotations.reduce(function (s, q) { return s + (Number(q.grandTotal) || 0); }, 0);
+        var kb = (JSON.stringify(state.data).length / 1024).toFixed(1);
+        byId('storageStats').textContent = 'Local storage used: ' + kb + ' KB';
+        byId('reportsSummaryText').textContent = [
+          'URSA MABATI ELDORET — SALES & PIPELINE SUMMARY',
+          'Date: ' + todayMMDDYYYY(),
+          '--------------------------------------------------',
+          'Customers & Prospects : ' + state.data.customers.length,
+          'Site Visits           : ' + state.data.siteVisits.length,
+          'Registered Fundis     : ' + state.data.fundis.length,
+          'Fundi Rewards Logged  : ' + state.data.fundiRewards.length,
+          'Boda Partners         : ' + state.data.bodas.length,
+          'Quotations Saved      : ' + state.data.quotations.length + ' (' + fmtKES(qTotal, 2) + ')',
+          'Total Sales Orders    : ' + fmtKES(totalSales, 0),
+          'Total Collected       : ' + fmtKES(totalPaid, 0),
+          'Outstanding Balance   : ' + fmtKES(Math.max(0, totalSales - totalPaid), 0)
+        ].join('\n');
+      }
+
+      function downloadFile(content, filename, mime) {
+        var blob = new Blob([content], { type: mime });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+
+      function renderAll() {
+        renderAreaDatalist();
+        refreshQuoteCustSelect();
+        renderDashboard();
+        renderCustomers();
+        renderSiteVisits();
+        renderFundis();
+        renderSavedQuotes();
+        renderBodas();
+        renderPlanner();
+        renderSales();
+        renderManagement();
+        renderReports();
+      }
+
+      function updateOnlineStatus() {
+        var pill = byId('onlineStatusPill');
+        var txt = byId('onlineStatusText');
+        if (navigator.onLine) {
+          pill.classList.remove('offline');
+          txt.textContent = 'Online · Offline storage is ready';
+        } else {
+          pill.classList.add('offline');
+          txt.textContent = 'Offline · Saving locally';
+        }
+      }
+
+      /* ---------------- GLOBAL EVENT BINDINGS ---------------- */
+      function bindEvents() {
+        // Session Lock / Unlock
+        byId('btnSignOut').addEventListener('click', function () { byId('lockScreen').classList.remove('hidden'); });
+        byId('btnSignIn').addEventListener('click', function () { byId('lockScreen').classList.add('hidden'); showToast('Welcome back!'); });
+
+        // Repair Data
+        byId('btnRepairData').addEventListener('click', function () {
+          state.data = getSeedData();
+          byId('errorNotice').classList.add('hidden');
+          persist();
+          showToast('Local data repaired.');
+        });
+
+        // Mobile More Drawer
+        byId('btnMobileMore').addEventListener('click', function () { byId('moreDrawer').classList.remove('hidden'); });
+
+        // Click Delegation
+        document.addEventListener('click', function (e) {
+          var navEl = e.target.closest('[data-nav]');
+          if (navEl) {
+            e.preventDefault();
+            switchTab(navEl.getAttribute('data-nav'));
+            return;
+          }
+
+          var closeEl = e.target.closest('[data-close]');
+          if (closeEl) {
+            byId(closeEl.getAttribute('data-close')).classList.add('hidden');
+            return;
+          }
+
+          // Close overlay on backdrop click
+          if (e.target.classList && e.target.classList.contains('overlay')) {
+            e.target.classList.add('hidden');
+            return;
+          }
+
+          var pill = e.target.closest('[data-cust-pill]');
+          if (pill) {
+            state.custInterestFilter = pill.getAttribute('data-cust-pill');
+            renderCustomers();
+            return;
+          }
+
+          var frFilter = e.target.closest('[data-fr-filter]');
+          if (frFilter) {
+            state.fundiRewardFilter = frFilter.getAttribute('data-fr-filter');
+            renderFundis();
+            return;
+          }
+
+          var actEl = e.target.closest('[data-action]');
+          if (!actEl) return;
+          var action = actEl.getAttribute('data-action');
+          var id = actEl.getAttribute('data-id');
+
+          if (action === 'cust-edit') {
+            var c = state.data.customers.find(function (x) { return x.id === id; });
+            if (c) {
+              byId('custId').value = c.id;
+              byId('custName').value = c.name;
+              byId('custPhone').value = c.phone;
+              byId('custArea').value = c.area;
+              byId('custProduct').value = c.product;
+              byId('custInterest').value = c.interest;
+              byId('custFollowUp').value = c.followUpDate;
+              byId('custNotes').value = c.notes;
+              byId('btnSaveCust').textContent = 'Update record';
+              byId('btnCancelCustEdit').classList.remove('hidden');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          } else if (action === 'cust-del') {
+            state.data.customers = state.data.customers.filter(function (x) { return x.id !== id; });
+            persist();
+            showToast('Customer deleted.');
+          } else if (action === 'cust-quote') {
+            var cq = state.data.customers.find(function (x) { return x.id === id; });
+            switchTab('quotations');
+            if (cq) {
+              byId('quoteCustomerSelect').value = cq.id;
+              byId('quoteCustomerName').value = cq.name;
+              byId('quoteCustomerPhone').value = cq.phone;
+            }
+          } else if (action === 'sv-edit') {
+            var v = state.data.siteVisits.find(function (x) { return x.id === id; });
+            if (v) {
+              byId('svId').value = v.id;
+              byId('svCustomerName').value = v.customerName;
+              byId('svPhone').value = v.phone;
+              byId('svLocation').value = v.location;
+              byId('svVisitDate').value = v.visitDate;
+              byId('svProduct').value = v.product;
+              byId('svStage').value = v.stage;
+              byId('svExpectedCompletion').value = v.expectedCompletion;
+              byId('svArea').value = v.area || '';
+              byId('svBudget').value = v.budget || '';
+              byId('svFollowUpDate').value = v.followUpDate;
+              byId('svOutcome').value = v.outcome;
+              byId('svPurpose').value = v.purpose;
+              byId('svNotes').value = v.notes;
+              byId('btnSaveSv').textContent = 'Update Site Visit';
+              byId('btnCancelSvEdit').classList.remove('hidden');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          } else if (action === 'sv-del') {
+            state.data.siteVisits = state.data.siteVisits.filter(function (x) { return x.id !== id; });
+            persist();
+            showToast('Site visit deleted.');
+          } else if (action === 'fundi-edit') {
+            var f = state.data.fundis.find(function (x) { return x.id === id; });
+            if (f) {
+              byId('fundiId').value = f.id;
+              byId('fundiName').value = f.name;
+              byId('fundiPhone').value = f.phone;
+              byId('fundiArea').value = f.area;
+              byId('fundiSpec').value = f.spec;
+              byId('fundiRel').value = f.rel;
+              byId('fundiNotes').value = f.notes;
+              byId('fundiFormTitle').textContent = 'Edit fundi';
+              byId('btnSaveFundi').textContent = 'Update fundi';
+              byId('btnCancelFundiEdit').classList.remove('hidden');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          } else if (action === 'fundi-del') {
+            state.data.fundis = state.data.fundis.filter(function (x) { return x.id !== id; });
+            state.data.fundiRewards = state.data.fundiRewards.filter(function (r) { return r.fundiId !== id; });
+            persist();
+            showToast('Fundi deleted.');
+          } else if (action === 'fundi-reward') {
+            openFundiRewardModal(id);
+          } else if (action === 'fr-toggle') {
+            var fr = state.data.fundiRewards.find(function (x) { return x.id === id; });
+            if (fr) { fr.status = fr.status === 'Paid' ? 'Pending' : 'Paid'; persist(); showToast('Marked ' + fr.status); }
+          } else if (action === 'fr-del') {
+            state.data.fundiRewards = state.data.fundiRewards.filter(function (x) { return x.id !== id; });
+            persist();
+          } else if (action === 'qrow-rm') {
+            var idx = parseInt(actEl.getAttribute('data-idx'), 10);
+            if (state.quoteRows.length > 1) {
+              state.quoteRows.splice(idx, 1);
+              renderQuoteRows();
+            }
+          } else if (action === 'quote-load') {
+            var qt = state.data.quotations.find(function (x) { return x.id === id; });
+            if (qt) {
+              byId('quoteNumber').value = qt.quoteNumber;
+              byId('quoteDate').value = qt.date;
+              byId('quoteCustomerName').value = qt.customerName;
+              byId('quoteCustomerPhone').value = qt.customerPhone || '';
+              state.quoteRows = (qt.items || []).map(function (it) {
+                return { description: it.description || '', gauge: it.gauge || '', colour: it.colour || '', size: it.size || '', pieces: it.pieces || '', price: it.price || '' };
+              });
+              if (!state.quoteRows.length) state.quoteRows.push({ description: '', gauge: '', colour: '', size: '', pieces: '', price: '' });
+              renderQuoteRows();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          } else if (action === 'quote-sale') {
+            var qs = state.data.quotations.find(function (x) { return x.id === id; });
+            if (qs) {
+              var desc = (qs.items || []).map(function (it) { return it.description; }).filter(Boolean).join(', ') || 'Roofing Order';
+              state.data.sales.unshift({
+                id: 's-' + Date.now(), customer: qs.customerName, phone: qs.customerPhone || '',
+                product: desc, total: Number(qs.grandTotal) || 0, mode: 'Lipa Pole Pole / Installment',
+                status: 'Open', deliveryDate: '', notes: 'From ' + qs.quoteNumber, payments: []
+              });
+              persist();
+              switchTab('sales');
+              showToast('Converted to Sales Order.');
+            }
+          } else if (action === 'quote-del') {
+            state.data.quotations = state.data.quotations.filter(function (x) { return x.id !== id; });
+            persist();
+          } else if (action === 'boda-toggle') {
+            var b = state.data.bodas.find(function (x) { return x.id === id; });
+            if (b) { b.status = b.status === 'Paid' ? 'Pending' : 'Paid'; persist(); }
+          } else if (action === 'boda-edit') {
+            var be = state.data.bodas.find(function (x) { return x.id === id; });
+            if (be) {
+              byId('bodaId').value = be.id;
+              byId('bodaName').value = be.name;
+              byId('bodaPhone').value = be.phone;
+              byId('bodaArea').value = be.area;
+              byId('bodaReferrals').value = be.referrals;
+              byId('bodaReward').value = be.reward;
+              byId('bodaStatus').value = be.status;
+              byId('bodaNotes').value = be.notes;
+              byId('btnSaveBoda').textContent = 'Update Boda Partner';
+              byId('btnCancelBodaEdit').classList.remove('hidden');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          } else if (action === 'boda-del') {
+            state.data.bodas = state.data.bodas.filter(function (x) { return x.id !== id; });
+            persist();
+          } else if (action === 'task-del') {
+            state.data.tasks = state.data.tasks.filter(function (x) { return x.id !== id; });
+            persist();
+          } else if (action === 'sale-pay') {
+            var sp = state.data.sales.find(function (x) { return x.id === id; });
+            if (sp) {
+              byId('paySaleId').value = sp.id;
+              byId('paySaleLabel').textContent = sp.customer + ' — Balance: ' + fmtKES(Math.max(0, sp.total - salePaidTotal(sp)), 0);
+              byId('payAmount').value = '';
+              byId('payDate').value = todayISO();
+              byId('payRef').value = '';
+              byId('payNotes').value = '';
+              byId('paymentModal').classList.remove('hidden');
+            }
+          } else if (action === 'sale-edit') {
+            var se = state.data.sales.find(function (x) { return x.id === id; });
+            if (se) {
+              byId('saleId').value = se.id;
+              byId('saleCustomer').value = se.customer;
+              byId('salePhone').value = se.phone;
+              byId('saleProduct').value = se.product;
+              byId('saleTotal').value = se.total;
+              byId('saleMode').value = se.mode;
+              byId('saleStatus').value = se.status;
+              byId('saleDeliveryDate').value = se.deliveryDate;
+              byId('saleInitialPaid').value = salePaidTotal(se);
+              byId('saleNotes').value = se.notes;
+              byId('btnSaveSale').textContent = 'Update Sales Order';
+              byId('btnCancelSaleEdit').classList.remove('hidden');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          } else if (action === 'sale-del') {
+            state.data.sales = state.data.sales.filter(function (x) { return x.id !== id; });
+            persist();
+          }
+        });
+
+        // Change delegation (inline edits & dropdowns)
+        document.addEventListener('change', function (e) {
+          var el = e.target;
+          var action = el.getAttribute && el.getAttribute('data-action');
+          var id = el.getAttribute && el.getAttribute('data-id');
+          if (action === 'cust-interest') {
+            var c = state.data.customers.find(function (x) { return x.id === id; });
+            if (c) { c.interest = el.value; persist(); showToast('Updated interest level.'); }
+          } else if (action === 'cust-area') {
+            var ca = state.data.customers.find(function (x) { return x.id === id; });
+            if (ca) { ca.area = el.value.trim(); persist(); showToast('Area saved.'); }
+          } else if (action === 'sv-outcome') {
+            var v = state.data.siteVisits.find(function (x) { return x.id === id; });
+            if (v) { v.outcome = el.value; persist(); showToast('Visit outcome updated.'); }
+          } else if (action === 'fundi-rel') {
+            var f = state.data.fundis.find(function (x) { return x.id === id; });
+            if (f) { f.rel = el.value; persist(); showToast('Fundi relationship updated.'); }
+          } else if (action === 'task-toggle') {
+            var t = state.data.tasks.find(function (x) { return x.id === id; });
+            if (t) { t.done = el.checked; persist(); }
+          }
+        });
+
+        // Live quotation inputs
+        byId('quoteItemsBody').addEventListener('input', function (e) {
+          var row = e.target.getAttribute('data-qrow');
+          var field = e.target.getAttribute('data-qfield');
+          if (row !== null && field) {
+            state.quoteRows[parseInt(row, 10)][field] = e.target.value;
+            recalcQuoteTotals();
+          }
+        });
+
+        // Forms
+        byId('btnCancelCustEdit').addEventListener('click', resetCustForm);
+        byId('customerForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var idVal = byId('custId').value;
+          var rec = {
+            id: idVal || ('c-' + Date.now()),
+            name: byId('custName').value.trim(),
+            phone: byId('custPhone').value.trim(),
+            area: byId('custArea').value.trim(),
+            product: byId('custProduct').value,
+            interest: byId('custInterest').value,
+            followUpDate: byId('custFollowUp').value,
+            notes: byId('custNotes').value.trim()
+          };
+          var idx = state.data.customers.findIndex(function (x) { return x.id === rec.id; });
+          if (idx >= 0) state.data.customers[idx] = rec;
+          else state.data.customers.unshift(rec);
+          resetCustForm();
+          persist();
+          showToast('Customer record saved.');
+        });
+
+        byId('custSearch').addEventListener('input', renderCustomers);
+        byId('custAreaFilter').addEventListener('change', renderCustomers);
+
+        byId('btnCancelSvEdit').addEventListener('click', resetSvForm);
+        byId('siteVisitForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var idVal = byId('svId').value;
+          var rec = {
+            id: idVal || ('sv-' + Date.now()),
+            customerName: byId('svCustomerName').value.trim(),
+            phone: byId('svPhone').value.trim(),
+            location: byId('svLocation').value.trim(),
+            visitDate: byId('svVisitDate').value,
+            product: byId('svProduct').value,
+            stage: byId('svStage').value,
+            expectedCompletion: byId('svExpectedCompletion').value,
+            area: Number(byId('svArea').value) || 0,
+            budget: Number(byId('svBudget').value) || 0,
+            followUpDate: byId('svFollowUpDate').value,
+            outcome: byId('svOutcome').value,
+            purpose: byId('svPurpose').value.trim(),
+            notes: byId('svNotes').value.trim()
+          };
+          var idx = state.data.siteVisits.findIndex(function (x) { return x.id === rec.id; });
+          if (idx >= 0) state.data.siteVisits[idx] = rec;
+          else state.data.siteVisits.unshift(rec);
+          resetSvForm();
+          persist();
+          showToast('Site visit saved.');
+        });
+
+        byId('svSearch').addEventListener('input', renderSiteVisits);
+        byId('svOutcomeFilter').addEventListener('change', renderSiteVisits);
+
+        byId('btnCancelFundiEdit').addEventListener('click', resetFundiForm);
+        byId('fundiForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var idVal = byId('fundiId').value;
+          var rec = {
+            id: idVal || ('f-' + Date.now()),
+            name: byId('fundiName').value.trim(),
+            phone: byId('fundiPhone').value.trim(),
+            area: byId('fundiArea').value.trim(),
+            spec: byId('fundiSpec').value,
+            rel: byId('fundiRel').value,
+            notes: byId('fundiNotes').value.trim()
+          };
+          var idx = state.data.fundis.findIndex(function (x) { return x.id === rec.id; });
+          if (idx >= 0) state.data.fundis[idx] = rec;
+          else state.data.fundis.unshift(rec);
+          resetFundiForm();
+          persist();
+          showToast('Fundi saved.');
+        });
+
+        byId('fundiSearch').addEventListener('input', renderFundis);
+        byId('fundiRelFilter').addEventListener('change', renderFundis);
+
+        byId('btnOpenFundiReward').addEventListener('click', function () { openFundiRewardModal(''); });
+        byId('fundiRewardForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          state.data.fundiRewards.unshift({
+            id: 'fr-' + Date.now(),
+            fundiId: byId('frFundiId').value,
+            customer: byId('frCustomer').value.trim(),
+            amount: Number(byId('frAmount').value) || 0,
+            status: byId('frStatus').value,
+            date: byId('frDate').value || todayISO(),
+            notes: byId('frNotes').value.trim()
+          });
+          byId('fundiRewardModal').classList.add('hidden');
+          persist();
+          showToast('Referral / reward logged.');
+        });
+
+        // Quotation buttons
+        byId('btnRefreshQuoteNo').addEventListener('click', function () { byId('quoteNumber').value = genQuoteNo(); });
+        byId('quoteCustomerSelect').addEventListener('change', function () {
+          var c = state.data.customers.find(function (x) { return x.id === byId('quoteCustomerSelect').value; });
+          if (c) {
+            byId('quoteCustomerName').value = c.name;
+            byId('quoteCustomerPhone').value = c.phone;
+          }
+        });
+        byId('btnQuickNewCust').addEventListener('click', function () {
+          byId('quickCustForm').reset();
+          byId('quickCustModal').classList.remove('hidden');
+        });
+        byId('quickCustForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var nc = {
+            id: 'c-' + Date.now(),
+            name: byId('qcName').value.trim(),
+            phone: byId('qcPhone').value.trim(),
+            area: byId('qcArea').value.trim(),
+            product: 'Versatile',
+            interest: 'Quoted',
+            followUpDate: todayISO(),
+            notes: 'Added from Quotation Generator'
+          };
+          state.data.customers.unshift(nc);
+          byId('quickCustModal').classList.add('hidden');
+          persist();
+          byId('quoteCustomerSelect').value = nc.id;
+          byId('quoteCustomerName').value = nc.name;
+          byId('quoteCustomerPhone').value = nc.phone;
+          showToast('Customer added & selected.');
+        });
+        byId('btnAddQuoteRow').addEventListener('click', function () {
+          state.quoteRows.push({ description: '', gauge: '', colour: '', size: '', pieces: '', price: '' });
+          renderQuoteRows();
+        });
+        byId('btnNewBlankQuote').addEventListener('click', resetQuoteForm);
+        byId('btnPrintQuote').addEventListener('click', function () { window.print(); });
+        byId('btnSaveQuote').addEventListener('click', function () {
+          var items = state.quoteRows.map(function (r) {
+            var m = (parseFloat(r.size) || 0) * (parseFloat(r.pieces) || 0);
+            var tot = m * (parseFloat(r.price) || 0);
+            return { description: r.description, gauge: r.gauge, colour: r.colour, size: r.size, pieces: r.pieces, price: r.price, totalMetres: m, lineTotal: tot };
+          });
+          var qRec = {
+            id: 'q-' + Date.now(),
+            quoteNumber: byId('quoteNumber').value.trim() || genQuoteNo(),
+            date: byId('quoteDate').value || todayISO(),
+            customerName: byId('quoteCustomerName').value.trim() || 'Walk-in Customer',
+            customerPhone: byId('quoteCustomerPhone').value.trim(),
+            items: items,
+            grandTotal: items.reduce(function (s, it) { return s + it.lineTotal; }, 0)
+          };
+          state.data.quotations.unshift(qRec);
+          persist();
+          showToast('Saved quotation ' + qRec.quoteNumber);
+        });
+
+        // Boda Form
+        byId('btnCancelBodaEdit').addEventListener('click', resetBodaForm);
+        byId('bodaForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var idVal = byId('bodaId').value;
+          var rec = {
+            id: idVal || ('b-' + Date.now()),
+            name: byId('bodaName').value.trim(),
+            phone: byId('bodaPhone').value.trim(),
+            area: byId('bodaArea').value.trim(),
+            referrals: Number(byId('bodaReferrals').value) || 0,
+            reward: Number(byId('bodaReward').value) || 0,
+            status: byId('bodaStatus').value,
+            notes: byId('bodaNotes').value.trim()
+          };
+          var idx = state.data.bodas.findIndex(function (x) { return x.id === rec.id; });
+          if (idx >= 0) state.data.bodas[idx] = rec;
+          else state.data.bodas.unshift(rec);
+          resetBodaForm();
+          persist();
+          showToast('Boda partner saved.');
+        });
+
+        // Planner Form
+        byId('plannerForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          state.data.tasks.unshift({
+            id: 't-' + Date.now(),
+            text: byId('taskText').value.trim(),
+            date: byId('taskDate').value || todayISO(),
+            done: false
+          });
+          byId('taskText').value = '';
+          persist();
+        });
+
+        // Sales Form
+        byId('btnCancelSaleEdit').addEventListener('click', resetSaleForm);
+        byId('saleForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var idVal = byId('saleId').value;
+          var initPaid = Number(byId('saleInitialPaid').value) || 0;
+          var existing = idVal ? state.data.sales.find(function (x) { return x.id === idVal; }) : null;
+          var payments = existing ? existing.payments : (initPaid > 0 ? [{ id: 'p-' + Date.now(), amount: initPaid, date: todayISO(), ref: '', notes: 'Initial deposit' }] : []);
+          var rec = {
+            id: idVal || ('s-' + Date.now()),
+            customer: byId('saleCustomer').value.trim(),
+            phone: byId('salePhone').value.trim(),
+            product: byId('saleProduct').value.trim(),
+            total: Number(byId('saleTotal').value) || 0,
+            mode: byId('saleMode').value,
+            status: byId('saleStatus').value,
+            deliveryDate: byId('saleDeliveryDate').value,
+            notes: byId('saleNotes').value.trim(),
+            payments: payments
+          };
+          var idx = state.data.sales.findIndex(function (x) { return x.id === rec.id; });
+          if (idx >= 0) state.data.sales[idx] = rec;
+          else state.data.sales.unshift(rec);
+          resetSaleForm();
+          persist();
+          showToast('Sales order saved.');
+        });
+
+        // Installment Payment Form
+        byId('paymentForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var sid = byId('paySaleId').value;
+          var s = state.data.sales.find(function (x) { return x.id === sid; });
+          if (!s) return;
+          s.payments = s.payments || [];
+          s.payments.push({
+            id: 'p-' + Date.now(),
+            amount: Number(byId('payAmount').value) || 0,
+            date: byId('payDate').value || todayISO(),
+            ref: byId('payRef').value.trim(),
+            notes: byId('payNotes').value.trim()
+          });
+          if (salePaidTotal(s) >= s.total) s.status = 'Fully Paid';
+          byId('paymentModal').classList.add('hidden');
+          persist();
+          showToast('Payment recorded.');
+        });
+
+        // Reports & Backup
+        byId('btnExportJSON').addEventListener('click', function () {
+          downloadFile(JSON.stringify(state.data, null, 2), 'ursa-mabati-eldoret-backup-' + todayISO() + '.json', 'application/json');
+          showToast('JSON backup downloaded.');
+        });
+        byId('inputImportJSON').addEventListener('change', function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            try {
+              state.data = normalizeData(JSON.parse(String(ev.target.result || '{}')));
+              persist();
+              showToast('JSON backup restored.');
+            } catch (err) {
+              showToast('Invalid JSON file.', true);
+            }
+            e.target.value = '';
+          };
+          reader.readAsText(file);
+        });
+        byId('btnExportCSV').addEventListener('click', function () {
+          var rows = [['Name', 'Phone', 'Area', 'Product', 'Interest', 'FollowUpDate', 'Notes']];
+          state.data.customers.forEach(function (c) {
+            rows.push([c.name, c.phone, c.area, c.product, c.interest, c.followUpDate, c.notes]);
+          });
+          var csv = rows.map(function (r) {
+            return r.map(function (v) { return '"' + String(v || '').replace(/"/g, '""') + '"'; }).join(',');
+          }).join('\n');
+          downloadFile(csv, 'ursa-mabati-customers-' + todayISO() + '.csv', 'text/csv;charset=utf-8;');
+          showToast('Customers CSV exported.');
+        });
+        byId('inputImportCSV').addEventListener('change', function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            try {
+              var lines = String(ev.target.result || '').split(/\r?\n/).filter(Boolean);
+              for (var i = 1; i < lines.length; i++) {
+                var cols = lines[i].split(',').map(function (s) { return s.replace(/^"|"$/g, '').replace(/""/g, '"').trim(); });
+                if (cols[0]) {
+                  state.data.customers.unshift({
+                    id: 'c-csv-' + i + '-' + Date.now(),
+                    name: cols[0], phone: cols[1] || '', area: cols[2] || '',
+                    product: cols[3] || 'Versatile', interest: cols[4] || 'New lead',
+                    followUpDate: cols[5] || '', notes: cols[6] || ''
+                  });
+                }
+              }
+              persist();
+              showToast('CSV imported.');
+            } catch (err) {
+              showToast('Could not parse CSV.', true);
+            }
+            e.target.value = '';
+          };
+          reader.readAsText(file);
+        });
+        byId('btnResetDemo').addEventListener('click', function () {
+          state.data = getSeedData();
+          persist();
+          showToast('Sample data reset.');
+        });
+      }
+
+      function openFundiRewardModal(preId) {
+        var sel = byId('frFundiId');
+        sel.innerHTML = state.data.fundis.map(function (f) {
+          return '<option value="' + escapeHtml(f.id) + '">' + escapeHtml(f.name) + ' (' + escapeHtml(f.area) + ')</option>';
+        }).join('');
+        if (preId) sel.value = preId;
+        byId('frCustomer').value = '';
+        byId('frAmount').value = '';
+        byId('frStatus').value = 'Pending';
+        byId('frDate').value = todayISO();
+        byId('frNotes').value = '';
+        byId('fundiRewardModal').classList.remove('hidden');
+      }
+
+      /* ---------------- INIT ---------------- */
+      document.addEventListener('DOMContentLoaded', function () {
+        try {
+          byId('headerDate').textContent = todayMMDDYYYY();
+          byId('svVisitDate').value = todayISO();
+          byId('taskDate').value = todayISO();
+          resetQuoteForm();
+          renderNavigation();
+          bindEvents();
+          updateOnlineStatus();
+          window.addEventListener('online', updateOnlineStatus);
+          window.addEventListener('offline', updateOnlineStatus);
+          renderAll();
+        } catch (err) {
+          byId('errorNotice').classList.remove('hidden');
+          byId('errorNoticeText').textContent = 'Startup notice: ' + err.message;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
